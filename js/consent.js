@@ -6,7 +6,10 @@
  *  - Google Tag Manager (GTM-K4QHX44G) only loads once the visitor has
  *    accepted Analytics or Marketing, now or on an earlier visit.
  *  - The choice is kept in the cookie_consent cookie for 12 months (as the
- *    cookie policy says), then the banner asks again.
+ *    cookie policy says), then the banner asks again. The cookie carries the
+ *    date of the choice, and our server (functions/api/consent.js) sets it
+ *    again for the time that's left: Safari deletes cookies set from the page
+ *    after 7 days, but keeps ones the server sets.
  *
  * Categories match cookie-policy.html: Analytics (analytics_storage) and
  * Marketing (ad_storage, ad_user_data, ad_personalization). Tags added in
@@ -42,13 +45,42 @@
     if (!m) return null;
     var parts = decodeURIComponent(m[1]).split('|');
     if (parts[0] !== 'v' + VERSION) return null;
-    return { analytics: parts[1] === 'a1', marketing: parts[2] === 'm1' };
+    return {
+      analytics: parts[1] === 'a1',
+      marketing: parts[2] === 'm1',
+      date: /^d\d{8}$/.test(parts[3] || '') ? parts[3] : null
+    };
+  }
+
+  function today() {
+    return 'd' + new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  }
+
+  // Ask our server to set the same cookie, so Safari keeps it for the full
+  // 12 months from the choice. Quietly does nothing where there's no server
+  // (a local preview) or if the request fails: the page's own copy stands.
+  function keep(value) {
+    if (location.protocol !== 'https:' || !window.fetch) return;
+    try {
+      fetch('/api/consent', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ value: value }),
+        credentials: 'same-origin',
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function value(choice, date) {
+    return ['v' + VERSION, choice.analytics ? 'a1' : 'a0', choice.marketing ? 'm1' : 'm0', date].join('|');
   }
 
   function write(choice) {
-    var value = ['v' + VERSION, choice.analytics ? 'a1' : 'a0', choice.marketing ? 'm1' : 'm0'].join('|');
+    var v = value(choice, today());
     var secure = location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie = COOKIE + '=' + encodeURIComponent(value) + '; Max-Age=' + MAX_AGE + '; Path=/; SameSite=Lax' + secure;
+    document.cookie = COOKIE + '=' + encodeURIComponent(v) + '; Max-Age=' + MAX_AGE + '; Path=/; SameSite=Lax' + secure;
+    keep(v);
   }
 
   // Withdrawing consent also clears the cookies the tags left behind.
@@ -91,7 +123,14 @@
   }
 
   var saved = read();
-  if (saved) apply(saved, false);
+  if (saved) {
+    apply(saved, false);
+    // A choice saved before the server kept it has no date: have the server
+    // set it now, dated today. Once per visit is enough.
+    var kept = false;
+    try { kept = sessionStorage.getItem('consent_kept') === '1'; sessionStorage.setItem('consent_kept', '1'); } catch (e) {}
+    if (!kept) keep(value(saved, saved.date || today()));
+  }
 
   // ---------- Banner ----------
 
