@@ -16,7 +16,9 @@
 (function () {
   var GTM_ID = 'GTM-K4QHX44G';
   var COOKIE = 'cookie_consent';
-  var VERSION = '1';
+  // Bump when the cookie policy changes materially, so everyone is asked again
+  // (2: HubSpot added, 18 Nov 2026).
+  var VERSION = '2';
   var MAX_AGE = 60 * 60 * 24 * 365; // 12 months
 
   window.dataLayer = window.dataLayer || [];
@@ -215,8 +217,8 @@
  *                   hero, page, bottom_banner, footer)
  *  - generate_lead: form (book_a_demo, sign_up, contact_sales,
  *                   contact_press, partner). Contact form Support messages
- *                   are not leads. The forms open the visitor's email app,
- *                   so this means they pressed submit, not that they sent it.
+ *                   are not leads. Fired only once HubSpot has accepted the
+ *                   form (see js/forms.js).
  */
 (function () {
   window.dataLayer = window.dataLayer || [];
@@ -256,18 +258,16 @@
     });
   }, true);
 
-  // Runs before each form's own script, and only once the browser has
-  // accepted the form as filled in.
-  var forms = { '/book-a-demo': 'book_a_demo', '/sign-up': 'sign_up', '/partners': 'partner' };
-  document.addEventListener('submit', function (e) {
-    var form = e.target;
-    var name = null;
-    if (form.hasAttribute('data-contact-form')) {
-      var topic = form.topic && form.topic.value;
-      if (topic === 'sales' || topic === 'press') name = 'contact_' + topic;
-    } else if (form.hasAttribute('data-email-form')) {
-      name = forms[page(location.pathname)] || null;
-    }
+  // js/forms.js fires stored:lead once HubSpot has accepted a form.
+  var leads = {
+    'book-a-demo': 'book_a_demo',
+    'sign-up': 'sign_up',
+    'contact-sales': 'contact_sales',
+    'contact-press': 'contact_press',
+    'partner': 'partner'
+  };
+  document.addEventListener('stored:lead', function (e) {
+    var name = leads[e.detail && e.detail.form];
     if (name) window.dataLayer.push({ event: 'generate_lead', form: name });
-  }, true);
+  });
 })();

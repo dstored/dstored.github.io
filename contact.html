@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <script src="/js/consent.js?v=conv-1"></script>
+  <script src="/js/consent.js?v=hubspot-1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact us: sales, support and press | Stored</title>
@@ -18,7 +18,7 @@
 
   <link rel="stylesheet" href="css/variables.css?v=green-1">
   <link rel="stylesheet" href="css/base.css?v=brand-2">
-  <link rel="stylesheet" href="css/components.css?v=square-1">
+  <link rel="stylesheet" href="css/components.css?v=forms-2">
   <link rel="stylesheet" href="css/animations.css?v=brand-2">
   <link rel="stylesheet" href="css/header.css?v=menu-8">
   <link rel="stylesheet" href="css/footer.css?v=two-col-1">
@@ -506,8 +506,18 @@
         </div>
 
         <div class="form-card form-card--brutalist contact-form-card" id="contact-form" data-animate>
-          <!-- Static site, so the form opens the visitor's email app addressed to the inbox for their topic (see the script at the end of the page) -->
-          <form class="contact-form" data-contact-form>
+          <!-- Sends to HubSpot through /api/form (js/forms.js); the topic picks the HubSpot form, and so the inbox HubSpot notifies -->
+          <form class="contact-form" data-contact-form data-hubspot-form="contact" data-thanks="We&rsquo;ll reply by email.">
+            <div class="contact-form__row">
+              <div class="form-group">
+                <label class="form-label" for="cf-name">Your name</label>
+                <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cf-email">Email</label>
+                <input class="input" id="cf-email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
             <div class="contact-form__row">
               <div class="form-group">
                 <label class="form-label" for="cf-topic">What&rsquo;s it about?</label>
@@ -536,7 +546,7 @@
                 Send message
                 <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
-              <p class="contact-form__note">This opens your email app with your message ready to send.</p>
+              <p class="contact-form__note">By sending, you agree to our <a href="/privacy-policy" style="color: inherit; text-decoration: underline;">Privacy Policy</a>. This form is protected by hCaptcha (<a href="https://www.hcaptcha.com/privacy" style="color: inherit; text-decoration: underline;">privacy</a>, <a href="https://www.hcaptcha.com/terms" style="color: inherit; text-decoration: underline;">terms</a>).</p>
             </div>
           </form>
         </div>
@@ -674,19 +684,11 @@
     (function () {
       var form = document.querySelector('[data-contact-form]');
       if (!form) return;
-      var inbox = { sales: 'sales@joinstored.com', support: 'support@joinstored.com', press: 'hello@joinstored.com' };
       // Links such as /contact?topic=sales open with that topic already chosen
       var topic = new URLSearchParams(window.location.search).get('topic');
-      if (inbox[topic]) form.topic.value = topic;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var body = form.message.value.trim();
-        if (form.phone.value.trim()) body += '\n\nContact number: ' + form.phone.value.trim();
-        window.location.href = 'mailto:' + inbox[form.topic.value] +
-          '?subject=' + encodeURIComponent(form.subject.value.trim()) +
-          '&body=' + encodeURIComponent(body);
-      });
+      if (['sales', 'support', 'press'].indexOf(topic) !== -1) form.topic.value = topic;
     })();
   </script>
+  <script src="/js/forms.js?v=1"></script>
 </body>
 </html>

@@ -632,6 +632,41 @@ textarea.input {
   font-weight: var(--weight-medium);
 }
 
+/* Sending / error line and thank-you message for the forms (js/forms.js) */
+.form-status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.form-status--error {
+  color: var(--hot);
+}
+
+.form-thanks {
+  padding: var(--space-8) 0;
+  outline: none;
+}
+
+.form-thanks__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+}
+
+.form-thanks__text {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* On a navy section (Partners enquiry) */
+.section--dark .form-thanks__title { color: #fff; }
+.section--dark .form-thanks__text,
+.section--dark .form-status { color: rgba(255, 255, 255, 0.75); }
+.section--dark .form-thanks { text-align: center; }
+
 /* ─── Phone carousel ─── */
 /* A [data-phone-carousel] grid becomes one swipeable row on phones, one
    full-width card at a time, moving on its own (js/main.js) with dots
