@@ -640,7 +640,8 @@ textarea.input {
 }
 
 .form-status--error {
-  color: var(--hot);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
 }
 
 .form-thanks {
