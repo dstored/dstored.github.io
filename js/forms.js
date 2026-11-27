@@ -16,7 +16,7 @@
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var HCAPTCHA_SITEKEY = LOCAL
     ? '10000000-ffff-ffff-ffff-000000000001'
-    : '9c8a14a2-9a77-488b-a58f-71eefa3e2a55';
+    : '60927eba-2aca-4e18-87f2-459e60d8864a';
 
   // Shown in the error message, so nobody is stuck if sending fails.
   var INBOX = {
