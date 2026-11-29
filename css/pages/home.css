@@ -118,27 +118,6 @@
   }
 }
 
-/* Short windows (under ~800px tall): the headline shrinks just enough to
-   keep the ticker on the bottom edge of the screen. Full 160px from 800px
-   tall up (Danny, 29 Nov 2026) */
-@media (min-width: 1025px) and (max-height: 800px) {
-  .hero .hero__title {
-    font-size: max(4.75rem, min(clamp(4.75rem, 3.2rem + 10.5vw, 10rem), calc(43vh - 184px)));
-  }
-  /* the photo circle sets the hero's height, so it shrinks with the window too */
-  .hero .hero__image-frame {
-    max-width: min(560px, calc(100vh - 210px));
-  }
-}
-
-/* Narrow laptops (1025-1279px wide): the subtitle wraps to four lines, so
-   the headline gives a little more back */
-@media (min-width: 1025px) and (max-width: 1279px) and (max-height: 900px) {
-  .hero .hero__title {
-    font-size: max(4.75rem, min(clamp(4.75rem, 3.2rem + 10.5vw, 10rem), calc(43vh - 205px)));
-  }
-}
-
 .hero__subtitle {
   font-family: var(--font-mono);
   font-size: var(--text-base);
