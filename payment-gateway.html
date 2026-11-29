@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/css/base.css?v=brand-2">
   <link rel="stylesheet" href="/css/components.css?v=btn-1">
   <link rel="stylesheet" href="/css/animations.css?v=brand-2">
-  <link rel="stylesheet" href="/css/header.css?v=menu-10">
+  <link rel="stylesheet" href="/css/header.css?v=menu-12">
   <link rel="stylesheet" href="/css/footer.css?v=two-col-1">
   <link rel="stylesheet" href="/css/pages/solutions.css?v=case-1">
 
@@ -675,13 +675,23 @@
     <div class="mobile-nav__section" data-mobile-accordion>
       <button class="mobile-nav__section-title" data-mobile-accordion-trigger>Sectors</button>
       <div data-mobile-accordion-content style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
-        <a href="/hospitality-payment-solutions" class="mobile-nav__link">Hospitality</a>
-        <a href="/beauty-wellness-payment-solutions" class="mobile-nav__link">Beauty &amp; wellness</a>
-        <a href="/retail-payment-solutions" class="mobile-nav__link">Retail</a>
-        <a href="/payments-for-tradespeople" class="mobile-nav__link">Trades</a>
-        <a href="/professional-services-payment-solutions" class="mobile-nav__link">Professional services</a>
-        <a href="/b2b-payment-solutions" class="mobile-nav__link">B2B</a>
-        <a href="/wholesale-payment-solutions" class="mobile-nav__link">Wholesale</a>
+        <div class="mobile-nav__subgroup" data-mobile-subgroup>
+          <button type="button" class="mobile-nav__group" aria-expanded="false" aria-controls="mnav-consumer-facing">Consumer-facing</button>
+          <div class="mobile-nav__subgroup-links" id="mnav-consumer-facing">
+            <a href="/hospitality-payment-solutions" class="mobile-nav__link">Hospitality</a>
+            <a href="/beauty-wellness-payment-solutions" class="mobile-nav__link">Beauty &amp; wellness</a>
+            <a href="/retail-payment-solutions" class="mobile-nav__link">Retail</a>
+          </div>
+        </div>
+        <div class="mobile-nav__subgroup" data-mobile-subgroup>
+          <button type="button" class="mobile-nav__group" aria-expanded="false" aria-controls="mnav-service-and-trade">Service &amp; trade</button>
+          <div class="mobile-nav__subgroup-links" id="mnav-service-and-trade">
+            <a href="/payments-for-tradespeople" class="mobile-nav__link">Trades</a>
+            <a href="/professional-services-payment-solutions" class="mobile-nav__link">Professional services</a>
+            <a href="/b2b-payment-solutions" class="mobile-nav__link">B2B</a>
+            <a href="/wholesale-payment-solutions" class="mobile-nav__link">Wholesale</a>
+          </div>
+        </div>
       </div>
     </div>
     <div class="mobile-nav__section">
@@ -1134,6 +1144,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=streak-8"></script>
+  <script src="/js/main.js?v=menu-2"></script>
 </body>
 </html>

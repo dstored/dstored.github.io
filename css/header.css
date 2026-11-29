@@ -369,8 +369,27 @@
   transition: transform 0.2s ease;
 }
 
-.mobile-nav__subgroup.is-open .mobile-nav__group { color: var(--ink); }
+/* The open group stands out: blurple heading on a light blurple band with a
+   bar down the left, and the same bar runs down its links (Danny, 29 Nov 2026) */
+.mobile-nav__group { transition: color 0.2s ease, background-color 0.2s ease, padding 0.2s ease; }
+.mobile-nav__subgroup.is-open .mobile-nav__group {
+  color: var(--blurple);
+  background: rgba(110, 68, 255, 0.08);
+  box-shadow: inset 3px 0 0 var(--blurple);
+  padding-left: var(--space-3);
+}
 .mobile-nav__subgroup.is-open .mobile-nav__group::after { transform: rotate(-135deg) translate(-2px, 0); }
+.mobile-nav__subgroup.is-open .mobile-nav__subgroup-links {
+  border-left: 3px solid rgba(110, 68, 255, 0.25);
+  padding-left: var(--space-3);
+}
+
+/* The page you're on, in the menu */
+.mobile-nav__link.is-current,
+[data-mobile-accordion-content] .mobile-nav__link.is-current {
+  color: var(--blurple);
+  font-weight: var(--weight-semibold);
+}
 
 .mobile-nav__subgroup-links {
   max-height: 0;

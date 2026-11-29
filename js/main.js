@@ -900,7 +900,24 @@ function initMobileNav() {
     });
   });
 
-  // Folding groups inside a section (Solutions: in-person, digital, platform)
+  // The page you're on: marked in the menu, and its group opened ready
+  const here = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  mobileNav.querySelectorAll('a.mobile-nav__link').forEach(link => {
+    const path = new URL(link.href, location.href);
+    if (path.origin !== location.origin) return;
+    if ((path.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/') !== here) return;
+    link.classList.add('is-current');
+    link.setAttribute('aria-current', 'page');
+    const group = link.closest('[data-mobile-subgroup]');
+    if (group) {
+      group.classList.add('is-open');
+      group.querySelector('.mobile-nav__group').setAttribute('aria-expanded', 'true');
+      group.querySelector('.mobile-nav__subgroup-links').style.maxHeight = 'none';
+    }
+  });
+
+  // Folding groups inside a section (Solutions: in-person, digital,
+  // platform; Sectors: consumer-facing, service and trade)
   mobileNav.querySelectorAll('[data-mobile-subgroup]').forEach(group => {
     const button = group.querySelector('.mobile-nav__group');
     const links = group.querySelector('.mobile-nav__subgroup-links');
@@ -910,6 +927,10 @@ function initMobileNav() {
       const isOpen = group.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(isOpen));
       if (section) section.style.maxHeight = 'none';
+      if (!isOpen && links.style.maxHeight === 'none') {
+        links.style.maxHeight = links.scrollHeight + 'px';
+        void links.offsetHeight;
+      }
       links.style.maxHeight = isOpen ? links.scrollHeight + 'px' : '0';
       setTimeout(checkOverflow, 350);
     });
