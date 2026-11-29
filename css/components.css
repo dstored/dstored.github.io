@@ -4,7 +4,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.625rem 1.5rem;
+  /* Heights: page buttons 44px, small (header, menus) 40px. The tight
+     line-height stops buttons inheriting the body's 1.6 leading
+     (Danny, 29 Nov 2026) */
+  line-height: 1.2;
+  min-height: 44px;
+  padding: 0.725rem 1.5rem;
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -88,12 +93,13 @@
 }
 
 .btn--lg {
-  padding: 0.75rem 1.75rem;
+  padding: 0.725rem 1.75rem;
   font-size: var(--text-sm);
 }
 
 .btn--sm {
-  padding: 0.5rem 1.125rem;
+  min-height: 40px;
+  padding: 0.625rem 1.125rem;
   font-size: var(--text-xs);
 }
 
@@ -389,7 +395,7 @@
   background: var(--bone);
   color: var(--ink);
   border: 2px solid var(--ink);
-  padding: 0.75rem 1.5rem;
+  padding: 0.725rem 1.5rem;
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -427,7 +433,7 @@
   background: transparent;
   color: var(--paper);
   border: 2px solid var(--paper);
-  padding: 0.75rem 1.5rem;
+  padding: 0.725rem 1.5rem;
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -828,7 +834,7 @@ textarea.input {
 
   body .hero__actions .btn--lg,
   body .solution-hero__actions .btn--lg {
-    padding: 0.625rem 0.8125rem;
+    padding: 0.725rem 0.8125rem;
   }
 
   body .proof-strip,
