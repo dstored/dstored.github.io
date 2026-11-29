@@ -333,7 +333,7 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     built = true;
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/css/chat.css?v=1';
+    css.href = '/css/chat.css?v=2';
     document.head.appendChild(css);
 
     panel = document.createElement('div');
