@@ -353,15 +353,17 @@ function initStreaks() {
       // narrow screen, coming in level with the top of the graphic in a
       // gentle S (Danny, 29 Nov 2026)
       const thick = stacked ? Math.max(48, Math.min(64, W * 0.13)) : Math.max(36, Math.min(74, W * 0.052));
-      const from = stacked ? [W + thick, gt + 0.02 * gh] : across ? [W + thick * 2, gt - 0.15 * gh] : [cx + 0.3 * gw, -thick * 2];
+      const from = stacked ? [W + thick, gt + 0.08 * gh] : across ? [W + thick * 2, gt - 0.15 * gh] : [cx + 0.3 * gw, -thick * 2];
       // Each bend's radius stays at least ~2x the ribbon's half-width, so
       // the inside of the bend rounds as neatly as the outside
       const route = (shift, scale) => {
         const a = [from[0] + shift, from[1]];
-        const b = across ? [-thick * 2, gt + gh * 0.95] : [cx - 0.25 * gw + shift, H + thick * 2];
+        // Stacked: right edge to left edge of the screen, passing behind the
+        // graphic (Danny, 29 Nov 2026)
+        const b = across ? [-thick * 2, gt + gh * 0.95] : stacked ? [-thick, gt + gh * 0.92] : [cx - 0.25 * gw + shift, H + thick * 2];
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const maxAmp = (len * len) / (4 * Math.PI * Math.PI * 2 * thick * 0.575);
-        const amp = (stacked ? Math.min(gw * 0.2, maxAmp) : Math.min(Math.max(gw * 0.4, 130), maxAmp)) * scale;
+        const amp = (stacked ? Math.min(gw * 0.16, maxAmp) : Math.min(Math.max(gw * 0.4, 130), maxAmp)) * scale;
         // Stacked: the first bend lifts towards the graphic, so the ribbon
         // meets the screen edge near the graphic's top
         return [[x(a[0]), a[1]], [x(b[0]), b[1]], stacked || onLeft ? amp : -amp];
