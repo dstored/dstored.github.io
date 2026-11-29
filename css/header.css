@@ -336,19 +336,49 @@
   color: var(--text-secondary);
 }
 
-/* Group labels inside the mobile Solutions list, as the desktop menu's
-   columns (Danny, 29 Nov 2026) */
+/* Solutions on phones: three groups (as the desktop menu's columns), each
+   folding open on its own so the list stays short (Danny, 29 Nov 2026) */
 .mobile-nav__group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
   margin: 0;
-  padding: var(--space-4) 0 var(--space-1);
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
   color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
 }
 
-[data-mobile-accordion-content] .mobile-nav__group:first-child { padding-top: var(--space-1); }
+.mobile-nav__group::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.mobile-nav__subgroup.is-open .mobile-nav__group { color: var(--ink); }
+.mobile-nav__subgroup.is-open .mobile-nav__group::after { transform: rotate(-135deg) translate(-2px, 0); }
+
+.mobile-nav__subgroup-links {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.mobile-nav__subgroup:last-child { padding-bottom: var(--space-2); }
 
 /* The floating Chat button stays out of the way while the menu is open */
 .mobile-nav.is-open ~ .stored-chat { display: none; }

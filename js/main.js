@@ -875,6 +875,12 @@ function initMobileNav() {
     trigger.addEventListener('click', () => {
       const isOpen = accordion.classList.toggle('is-open');
       trigger.setAttribute('aria-expanded', String(isOpen));
+      // A section a folding group has resized is left at 'none': fix its
+      // height first so it can animate shut
+      if (!isOpen && content.style.maxHeight === 'none') {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        void content.offsetHeight;
+      }
       content.style.maxHeight = isOpen ? content.scrollHeight + 'px' : '0';
       content.addEventListener('transitionend', checkOverflow, { once: true });
       setTimeout(checkOverflow, 400);
@@ -884,6 +890,21 @@ function initMobileNav() {
       const reveal = () => { if (!done) { done = true; revealSection(accordion); } };
       content.addEventListener('transitionend', reveal, { once: true });
       setTimeout(reveal, 400);
+    });
+  });
+
+  // Folding groups inside a section (Solutions: in-person, digital, platform)
+  mobileNav.querySelectorAll('[data-mobile-subgroup]').forEach(group => {
+    const button = group.querySelector('.mobile-nav__group');
+    const links = group.querySelector('.mobile-nav__subgroup-links');
+    const section = group.closest('[data-mobile-accordion-content]');
+    if (!button || !links) return;
+    button.addEventListener('click', () => {
+      const isOpen = group.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      if (section) section.style.maxHeight = 'none';
+      links.style.maxHeight = isOpen ? links.scrollHeight + 'px' : '0';
+      setTimeout(checkOverflow, 350);
     });
   });
 }

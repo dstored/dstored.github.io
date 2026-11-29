@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/css/base.css?v=brand-2">
   <link rel="stylesheet" href="/css/components.css?v=btn-1">
   <link rel="stylesheet" href="/css/animations.css?v=brand-2">
-  <link rel="stylesheet" href="/css/header.css?v=menu-9">
+  <link rel="stylesheet" href="/css/header.css?v=menu-10">
   <link rel="stylesheet" href="/css/footer.css?v=two-col-1">
   <link rel="stylesheet" href="/css/pages/solutions.css?v=case-1">
 
@@ -645,19 +645,31 @@
     <div class="mobile-nav__section" data-mobile-accordion>
       <button class="mobile-nav__section-title" data-mobile-accordion-trigger>Solutions</button>
       <div data-mobile-accordion-content style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
-        <p class="mobile-nav__group">In-person payments</p>
-        <a href="/card-machines" class="mobile-nav__link">Card machines</a>
-        <a href="/epos-system" class="mobile-nav__link">POS</a>
-        <p class="mobile-nav__group">Digital payments</p>
-        <a href="/payment-gateway" class="mobile-nav__link">Payment gateway</a>
-        <a href="/online-checkout" class="mobile-nav__link">Hosted checkout</a>
-        <a href="/payment-links" class="mobile-nav__link">Pay by link</a>
-        <a href="/online-invoicing" class="mobile-nav__link">Invoicing</a>
-        <a href="/virtual-terminal" class="mobile-nav__link">Virtual terminal</a>
-        <a href="/bulk-payment-links" class="mobile-nav__link">Bulk payments</a>
-        <p class="mobile-nav__group">Merchant platform</p>
-        <a href="/sell-tickets-online" class="mobile-nav__link">Tickets &amp; events</a>
-        <a href="/gift-vouchers" class="mobile-nav__link">Gift vouchers</a>
+        <div class="mobile-nav__subgroup" data-mobile-subgroup>
+          <button type="button" class="mobile-nav__group" aria-expanded="false" aria-controls="mnav-in-person-payments">In-person payments</button>
+          <div class="mobile-nav__subgroup-links" id="mnav-in-person-payments">
+            <a href="/card-machines" class="mobile-nav__link">Card machines</a>
+            <a href="/epos-system" class="mobile-nav__link">POS</a>
+          </div>
+        </div>
+        <div class="mobile-nav__subgroup" data-mobile-subgroup>
+          <button type="button" class="mobile-nav__group" aria-expanded="false" aria-controls="mnav-digital-payments">Digital payments</button>
+          <div class="mobile-nav__subgroup-links" id="mnav-digital-payments">
+            <a href="/payment-gateway" class="mobile-nav__link">Payment gateway</a>
+            <a href="/online-checkout" class="mobile-nav__link">Hosted checkout</a>
+            <a href="/payment-links" class="mobile-nav__link">Pay by link</a>
+            <a href="/online-invoicing" class="mobile-nav__link">Invoicing</a>
+            <a href="/virtual-terminal" class="mobile-nav__link">Virtual terminal</a>
+            <a href="/bulk-payment-links" class="mobile-nav__link">Bulk payments</a>
+          </div>
+        </div>
+        <div class="mobile-nav__subgroup" data-mobile-subgroup>
+          <button type="button" class="mobile-nav__group" aria-expanded="false" aria-controls="mnav-merchant-platform">Merchant platform</button>
+          <div class="mobile-nav__subgroup-links" id="mnav-merchant-platform">
+            <a href="/sell-tickets-online" class="mobile-nav__link">Tickets &amp; events</a>
+            <a href="/gift-vouchers" class="mobile-nav__link">Gift vouchers</a>
+          </div>
+        </div>
       </div>
     </div>
     <div class="mobile-nav__section" data-mobile-accordion>
@@ -1122,6 +1134,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=chain-4"></script>
+  <script src="/js/main.js?v=menu-1"></script>
 </body>
 </html>
