@@ -268,6 +268,8 @@
 
   function ctaFor(link) {
     var url = new URL(link.href, location.href);
+    // Sign up buttons go straight to the portal's registration page
+    if (url.hostname === 's.joinstored.com' && /\/initialregistration\//.test(url.pathname)) return 'sign_up';
     if (url.origin !== location.origin) return null;
     var path = page(url.pathname);
     if (/custom quote/i.test(link.textContent) || (path === '/contact' && url.searchParams.get('topic') === 'sales')) return 'custom_quote';
