@@ -16,6 +16,11 @@
  * Tag Manager that aren't Google's own must be given a consent check there.
  * The footer gets a "Cookie preferences" link that reopens the choices.
  */
+// HubSpot chat (loaded by Tag Manager) opens inside our own panel instead of
+// HubSpot's round bubble: see the chat block at the end of this file. This
+// has to be set before HubSpot's script arrives, so it sits at the very top.
+window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: '#stored-chat-frame' };
+
 (function () {
   var GTM_ID = 'GTM-K4QHX44G';
   var COOKIE = 'cookie_consent';
@@ -311,4 +316,68 @@
     var name = leads[e.detail && e.detail.form];
     if (name) window.dataLayer.push({ event: 'generate_lead', form: name });
   });
+})();
+
+/* Chat button (Danny, 29 Nov 2026).
+ * A blurple pressed-paper "Chat" button, bottom right. It only appears once
+ * HubSpot's chat is ready (HubSpot loads through Tag Manager, so after the
+ * visitor accepts cookies). Clicking it opens HubSpot's chat inside our
+ * panel; conversations land in HubSpot's inbox as before. Styles:
+ * css/chat.css. */
+(function () {
+  var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+  var built = false, loaded = false, button, panel;
+
+  function build() {
+    if (built) return;
+    built = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/css/chat.css?v=1';
+    document.head.appendChild(css);
+
+    panel = document.createElement('div');
+    panel.className = 'stored-chat-panel';
+    panel.id = 'stored-chat-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Chat with Stored');
+    panel.hidden = true;
+    panel.innerHTML = '<div class="stored-chat-panel__bar"><span>Chat with Stored</span>' +
+      '<button type="button" class="stored-chat-panel__close" aria-label="Close chat">' +
+      '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>' +
+      '<div class="stored-chat-panel__frame" id="stored-chat-frame"></div>';
+
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'stored-chat';
+    button.setAttribute('aria-controls', 'stored-chat-panel');
+    button.setAttribute('aria-expanded', 'false');
+    button.innerHTML = ICON + '<span>Chat</span>';
+
+    document.body.appendChild(panel);
+    document.body.appendChild(button);
+    document.documentElement.classList.add('has-stored-chat');
+
+    button.addEventListener('click', function () { toggle(panel.hidden); });
+    panel.querySelector('.stored-chat-panel__close').addEventListener('click', function () { toggle(false); button.focus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { toggle(false); button.focus(); } });
+  }
+
+  function toggle(open) {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    button.classList.toggle('is-open', open);
+    if (open && !loaded && window.HubSpotConversations) {
+      loaded = true;
+      window.HubSpotConversations.widget.load();
+    }
+  }
+
+  function ready() {
+    if (document.body) build();
+    else document.addEventListener('DOMContentLoaded', build);
+  }
+
+  if (window.HubSpotConversations) ready();
+  else (window.hsConversationsOnReady = window.hsConversationsOnReady || []).push(ready);
 })();

@@ -1,0 +1,96 @@
+/* Chat button and panel (js/consent.js builds them once HubSpot's chat is
+ * ready). The button is the pressed-paper button in blurple: the one place a
+ * button is blurple (Danny, 29 Nov 2026), so it stands apart from the page's
+ * own calls to action. */
+
+.stored-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
+  background: var(--blurple);
+  color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.stored-chat:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+.stored-chat:active,
+.stored-chat.is-open { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+.stored-chat:focus-visible { outline: 3px solid var(--hot); outline-offset: 4px; }
+
+.stored-chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 92px;
+  z-index: 901;
+  width: min(380px, calc(100vw - 48px));
+  height: min(600px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.stored-chat-panel[hidden] { display: none; }
+
+.stored-chat-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 8px 0 16px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.stored-chat-panel__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 0;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.stored-chat-panel__frame { flex: 1; min-height: 0; position: relative; }
+.stored-chat-panel__frame iframe,
+.stored-chat-panel__frame #hubspot-conversations-inline-parent { width: 100% !important; height: 100% !important; border: 0; }
+
+/* The homepage scroll hint moves up out of the button's way */
+.has-stored-chat .scroll-hint { bottom: 84px; }
+
+@media (max-width: 768px) {
+  .stored-chat { right: 16px; bottom: 16px; }
+  .stored-chat-panel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(85vh, calc(100vh - 56px));
+    border-width: 2px 0 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stored-chat { transition: none; }
+}
