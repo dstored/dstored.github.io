@@ -45,7 +45,9 @@
   box-shadow: 6px 6px 0 var(--ink);
 }
 
-.stored-chat-panel[hidden] { display: none; }
+/* Closed, the panel stays laid out but invisible, so HubSpot's chat can load
+   in the background and is ready when someone clicks Chat */
+.stored-chat-panel[hidden] { display: flex; visibility: hidden; pointer-events: none; opacity: 0; }
 
 .stored-chat-panel__bar {
   display: flex;

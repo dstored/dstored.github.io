@@ -333,7 +333,7 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     built = true;
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/css/chat.css?v=3';
+    css.href = '/css/chat.css?v=4';
     document.head.appendChild(css);
 
     panel = document.createElement('div');
@@ -360,6 +360,9 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     document.body.appendChild(panel);
     document.body.appendChild(button);
     document.documentElement.classList.add('has-stored-chat');
+    // Start loading HubSpot's chat straight away, out of sight, so it's
+    // ready (or nearly) by the time someone clicks Chat
+    setTimeout(startLoading, 1500);
 
     button.addEventListener('click', function () { toggle(panel.hidden); });
     panel.querySelector('.stored-chat-panel__close').addEventListener('click', function () { toggle(false); button.focus(); });
@@ -370,11 +373,14 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     panel.hidden = !open;
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
     button.classList.toggle('is-open', open);
-    if (open && !loaded && window.HubSpotConversations) {
-      loaded = true;
-      watchLoading();
-      window.HubSpotConversations.widget.load();
-    }
+    if (open) startLoading();
+  }
+
+  function startLoading() {
+    if (loaded || !window.HubSpotConversations) return;
+    loaded = true;
+    watchLoading();
+    window.HubSpotConversations.widget.load();
   }
 
   // The "connecting" message stays until HubSpot's chat has drawn inside the
@@ -400,11 +406,13 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
       var mo = new MutationObserver(function () { if (seen()) mo.disconnect(); });
       mo.observe(frame, { childList: true, subtree: true });
     }
-    setTimeout(function () {
+    var slow = function () {
       if (done) return;
       status.innerHTML = '<b>Chat is taking longer than usual.</b>' +
         '<span>Keep this open, or email <a href="mailto:hello@joinstored.com">hello@joinstored.com</a> and we&rsquo;ll get back to you.</span>';
-    }, 12000);
+    };
+    if (!panel.hidden) setTimeout(slow, 12000);
+    else button.addEventListener('click', function () { setTimeout(slow, 12000); }, { once: true });
   }
 
   function ready() {
