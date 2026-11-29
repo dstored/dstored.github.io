@@ -333,7 +333,7 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     built = true;
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/css/chat.css?v=2';
+    css.href = '/css/chat.css?v=3';
     document.head.appendChild(css);
 
     panel = document.createElement('div');
@@ -345,7 +345,10 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     panel.innerHTML = '<div class="stored-chat-panel__bar"><span>Chat with Stored</span>' +
       '<button type="button" class="stored-chat-panel__close" aria-label="Close chat">' +
       '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>' +
-      '<div class="stored-chat-panel__frame" id="stored-chat-frame"></div>';
+      '<div class="stored-chat-panel__body">' +
+      '<div class="stored-chat-panel__status" role="status"><span class="stored-chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<b>Connecting you to our team…</b><span>This only takes a moment.</span></div>' +
+      '<div class="stored-chat-panel__frame" id="stored-chat-frame"></div></div>';
 
     button = document.createElement('button');
     button.type = 'button';
@@ -369,8 +372,39 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     button.classList.toggle('is-open', open);
     if (open && !loaded && window.HubSpotConversations) {
       loaded = true;
+      watchLoading();
       window.HubSpotConversations.widget.load();
     }
+  }
+
+  // The "connecting" message stays until HubSpot's chat has drawn inside the
+  // panel; if it takes too long, it says so and offers email instead
+  function watchLoading() {
+    var status = panel.querySelector('.stored-chat-panel__status');
+    var frame = panel.querySelector('#stored-chat-frame');
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      status.classList.add('is-done');
+      setTimeout(function () { status.hidden = true; }, 300);
+    };
+    try { window.HubSpotConversations.on('widgetLoaded', function () { setTimeout(finish, 400); }); } catch (e) {}
+    var seen = function () {
+      var iframe = frame.querySelector('iframe');
+      if (!iframe) return false;
+      iframe.addEventListener('load', function () { setTimeout(finish, 600); }, { once: true });
+      return true;
+    };
+    if (!seen() && 'MutationObserver' in window) {
+      var mo = new MutationObserver(function () { if (seen()) mo.disconnect(); });
+      mo.observe(frame, { childList: true, subtree: true });
+    }
+    setTimeout(function () {
+      if (done) return;
+      status.innerHTML = '<b>Chat is taking longer than usual.</b>' +
+        '<span>Keep this open, or email <a href="mailto:hello@joinstored.com">hello@joinstored.com</a> and we&rsquo;ll get back to you.</span>';
+    }, 12000);
   }
 
   function ready() {

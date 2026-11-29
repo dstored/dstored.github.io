@@ -915,6 +915,12 @@ textarea.input {
   display: none;
 }
 
+/* No circle frames anywhere now (Danny, 29 Nov 2026): light sections carry
+   the ribbon instead, and navy sections carry neither (no ribbons on navy) */
+.section--dark .hero-blob {
+  display: none;
+}
+
 /* Two streak sections in a row: the first draws one ribbon through both,
    so the second hides its own and sits above it (Danny, 14 Nov 2026) */
 .streak-chained > .streak {
