@@ -336,6 +336,23 @@
   color: var(--text-secondary);
 }
 
+/* Group labels inside the mobile Solutions list, as the desktop menu's
+   columns (Danny, 29 Nov 2026) */
+.mobile-nav__group {
+  margin: 0;
+  padding: var(--space-4) 0 var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+[data-mobile-accordion-content] .mobile-nav__group:first-child { padding-top: var(--space-1); }
+
+/* The floating Chat button stays out of the way while the menu is open */
+.mobile-nav.is-open ~ .stored-chat { display: none; }
+
 [data-mobile-accordion-content] .mobile-nav__link:last-child {
   padding-bottom: var(--space-3);
 }
