@@ -355,7 +355,7 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     button.className = 'stored-chat';
     button.setAttribute('aria-controls', 'stored-chat-panel');
     button.setAttribute('aria-expanded', 'false');
-    button.innerHTML = ICON + '<span>Chat</span>';
+    button.innerHTML = ICON + '<span>Chat to the team</span>';
 
     document.body.appendChild(panel);
     document.body.appendChild(button);
