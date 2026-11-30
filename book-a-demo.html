@@ -58,6 +58,18 @@
       animation: bd-slide-in 0.9s var(--ease-out, ease-out) 0.35s both;
     }
 
+    /* Desktop: the form card sits beside the headline, its top level with
+       the headline's top, not below it (Danny, 30 Nov 2026). From 1280px:
+       narrower, the headline needs the full width */
+    @media (min-width: 1280px) {
+      .solution-hero .solution-hero__inner .solution-hero__title { grid-column: 1; grid-row: 1; }
+      .solution-hero .solution-hero__inner .solution-hero__content { grid-column: 1; grid-row: 2; }
+      .solution-hero .solution-hero__inner { grid-template-rows: auto 1fr; }
+      .solution-hero .solution-hero__inner .solution-hero__visual { grid-column: 2; grid-row: 1 / span 2; margin-top: 23px; }
+      /* the card runs down to where the scroll hint sits, so the hint goes */
+      .solution-hero .scroll-hint { display: none; }
+    }
+
     @keyframes bd-slide-in {
       from { opacity: 0; transform: translateX(90px); }
       to { opacity: 1; transform: none; }
@@ -451,7 +463,6 @@
           <div class="solution-hero__visual">
             <div class="form-card form-card--brutalist" id="book-form">
               <div class="form-card__overline">PICK YOUR TIME</div>
-              <h2 class="form-card__title">Book your demo.</h2>
               <p class="form-card__sub">Tell us what you want to see. We&rsquo;ll confirm by email.</p>
               <form class="form-stack" data-hubspot-form="book-a-demo" data-thanks="Our team will be in touch to arrange your demo.">
                 <div class="form-row">
