@@ -1,0 +1,26 @@
+# Stored
+
+> Stored is a UK payments company, founded in 2022. It helps businesses take payment however and wherever their customers want to pay: in person, online, by link, by phone and by invoice, through one account. Card payments under £200,000 a year cost one flat blended rate of 1%, and payments are settled the next working day.
+
+The website is storedpayments.com. Stored's email addresses and Trustpilot listing use joinstored.com.
+
+## Facts
+
+- [Stored: the facts](https://www.storedpayments.com/facts): the company, products, pricing, settlement and who uses Stored, kept current in one place.
+
+## Key pages
+
+- [Pricing](https://www.storedpayments.com/pricing): the 1% flat rate, bespoke pricing over £200,000 a year, and the fees Stored does not charge.
+- [About](https://www.storedpayments.com/about): founders, chairman and company history.
+- [Card machines](https://www.storedpayments.com/card-machines)
+- [POS](https://www.storedpayments.com/epos-system)
+- [Payment gateway](https://www.storedpayments.com/payment-gateway)
+- [Hosted checkout](https://www.storedpayments.com/online-checkout)
+- [Pay by link](https://www.storedpayments.com/payment-links)
+- [Invoicing](https://www.storedpayments.com/online-invoicing)
+- [Virtual terminal](https://www.storedpayments.com/virtual-terminal)
+- [Bulk payments](https://www.storedpayments.com/bulk-payment-links)
+- [Tickets and events](https://www.storedpayments.com/sell-tickets-online)
+- [Gift vouchers](https://www.storedpayments.com/gift-vouchers)
+- [Book a demo](https://www.storedpayments.com/book-a-demo)
+- [Contact](https://www.storedpayments.com/contact)
