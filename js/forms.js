@@ -21,7 +21,6 @@
   // Shown in the error message, so nobody is stuck if sending fails.
   var INBOX = {
     'book-a-demo': 'sales@joinstored.com',
-    'sign-up': 'sales@joinstored.com',
     'contact-sales': 'sales@joinstored.com',
     'contact-support': 'support@joinstored.com',
     'contact-press': 'hello@joinstored.com',

@@ -278,7 +278,7 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     if (url.origin !== location.origin) return null;
     var path = page(url.pathname);
     if (/custom quote/i.test(link.textContent) || (path === '/contact' && url.searchParams.get('topic') === 'sales')) return 'custom_quote';
-    return { '/sign-up': 'sign_up', '/book-a-demo': 'book_a_demo', '/pricing': 'pricing' }[path] || null;
+    return { '/book-a-demo': 'book_a_demo', '/pricing': 'pricing' }[path] || null;
   }
 
   function locationOf(el) {
@@ -307,7 +307,6 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
   // js/forms.js fires stored:lead once HubSpot has accepted a form.
   var leads = {
     'book-a-demo': 'book_a_demo',
-    'sign-up': 'sign_up',
     'contact-sales': 'contact_sales',
     'contact-press': 'contact_press',
     'partner': 'partner'
