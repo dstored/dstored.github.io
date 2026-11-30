@@ -25,6 +25,76 @@
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=2">
+  <style>
+    /* Facts page: a plain, dated fact sheet for people and AI search.
+       Hero follows the pricing pattern (full-width headline, card at right) */
+    .solution-hero { min-height: calc(100vh - 68px); }
+    .solution-hero .solution-hero__inner { grid-template-columns: 1fr; gap: 0; position: relative; }
+    .solution-hero .solution-hero__inner .solution-hero__title {
+      font-size: clamp(4.75rem, 3.2rem + 10.5vw, 10rem);
+      line-height: calc(0.85em + 5px);
+      letter-spacing: -0.05em;
+      margin-top: 23px;
+      margin-bottom: 32px;
+    }
+    .solution-hero__asterisk { color: var(--hot); display: inline-block; margin-left: 0.05em; }
+    .solution-hero__subtitle-asterisk { color: var(--hot); margin-right: 0.4em; }
+    .solution-hero__subtitle { max-width: 640px; text-wrap: pretty; }
+    .solution-hero .solution-hero__visual {
+      position: absolute; right: 0; top: 1px; width: 360px;
+      animation: fx-slide-in 0.9s var(--ease-out, ease-out) 0.35s both;
+    }
+    @keyframes fx-slide-in { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: none; } }
+
+    /* At a glance card */
+    .glance {
+      width: min(360px, 100%); margin: 0 0 0 auto; background: #FFFFFF; border-radius: 18px;
+      box-shadow: 24px 32px 64px rgba(11, 27, 51, 0.18); overflow: hidden;
+      font-family: var(--font-body); color: var(--ink);
+    }
+    .glance__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 14px; border-bottom: 2px dashed rgba(11, 27, 51, 0.15); }
+    .glance__head b { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+    .glance__head span { font-size: 12px; font-weight: 600; color: rgba(11, 27, 51, 0.55); }
+    .glance__list { margin: 0; padding: 10px; display: grid; gap: 8px; }
+    .glance__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 12px; background: #F6F5F1; }
+    .glance__row dt { font-size: 13px; font-weight: 500; color: rgba(11, 27, 51, 0.6); }
+    .glance__row dd { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; text-align: right; }
+    .glance__row--hi { background: #EAE4FF; }
+
+    /* The fact sheet */
+    .facts { padding-top: var(--space-20, 5rem); padding-bottom: var(--space-20, 5rem); }
+    .facts__inner { max-width: 960px; margin: 0 auto; }
+    .facts__note { font-size: var(--text-md); color: var(--mute); max-width: 640px; margin: 0 0 var(--space-12, 3rem); }
+    .facts__group { margin-bottom: var(--space-16, 4rem); scroll-margin-top: 96px; }
+    .facts__group:last-child { margin-bottom: 0; }
+    .facts__count { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--hot); margin-bottom: var(--space-2); }
+    .facts__title { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 var(--space-6, 1.5rem); color: var(--ink); }
+    .facts__list { margin: 0; border-top: 2px solid var(--ink); }
+    .facts__row { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-6, 1.5rem); padding: 18px 0; border-bottom: 1px solid var(--border-medium); }
+    .facts__row dt { font-weight: 600; font-size: var(--text-base); color: var(--ink); line-height: 1.5; }
+    .facts__row dd { margin: 0; font-size: var(--text-md); line-height: 1.55; color: var(--ink); }
+    .facts__row a, .facts__source a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--blurple); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    .facts__row a:hover, .facts__source a:hover { color: var(--blurple); }
+    .facts__source { margin: var(--space-4, 1rem) 0 0; font-size: var(--text-sm); color: var(--mute); }
+
+    @media (max-width: 968px) {
+      .solution-hero .solution-hero__visual { position: static; width: auto; margin: var(--space-10) auto 0; transform: none; animation: none; }
+      .solution-hero .solution-hero__visual .glance { margin: 0 auto; position: relative; }
+    }
+    @media (min-width: 769px) and (max-height: 900px) {
+      .solution-hero { min-height: calc(100vh - 68px); padding-top: 94px; padding-bottom: 42px; }
+      .solution-hero .solution-hero__inner .solution-hero__title { margin-top: 16px; margin-bottom: 26px; }
+    }
+    @media (max-width: 768px) {
+      .solution-hero .solution-hero__inner .solution-hero__title { font-size: clamp(3rem, 2.5rem + 5vw, 5rem); }
+      .facts__row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+      .facts__title { font-size: var(--text-3xl); }
+    }
+    @media (prefers-reduced-motion: reduce) { .solution-hero .solution-hero__visual { animation: none; } }
+    /* Headline-to-subtitle gap: same visible space as every hero ("facts." has no descender, like "Flat rate.") */
+    @media (min-width: 769px) and (max-height: 900px) { html body .solution-hero__title { margin-bottom: 0.156em !important; } }
+    @media (min-width: 769px) and (min-height: 901px) { html body .solution-hero__title { margin-bottom: 0.156em !important; } }
+  </style>
   <link rel="stylesheet" href="/css/mobile.css?v=thread-1">
   <script type="application/ld+json">
 {
@@ -61,7 +131,7 @@
       "@type": "WebPage",
       "@id": "https://www.storedpayments.com/facts",
       "url": "https://www.storedpayments.com/facts",
-      "name": "Stored: the facts",
+      "name": "The facts about Stored",
       "description": "Plain facts about Stored, the UK payments company: who runs it, what it sells, its 1% flat rate and next working day settlement.",
       "dateModified": "2026-11-30",
       "about": {
@@ -373,92 +443,138 @@
 
 
   <main>
-    <section class="legal-page">
-      <div class="container container--narrow">
-        <div class="legal-page__header" data-animate>
-          <h1 class="solution-hero__title">Stored: the facts</h1>
-          <p class="legal-page__updated">Last updated: 30 November 2026</p>
-        </div>
-
-        <div class="legal-toc" data-animate>
-          <div class="legal-toc__title">On this page</div>
-          <div class="legal-toc__list" data-stagger>
-            <a href="#company" class="legal-toc__link">1. The company</a>
-            <a href="#products" class="legal-toc__link">2. Ways to take payment</a>
-            <a href="#pricing" class="legal-toc__link">3. Pricing</a>
-            <a href="#settlement" class="legal-toc__link">4. Getting paid</a>
-            <a href="#customers" class="legal-toc__link">5. Who uses Stored</a>
-            <a href="#start" class="legal-toc__link">6. How to start</a>
-            <a href="#not-yet" class="legal-toc__link">7. Not available yet</a>
+    <section class="solution-hero">
+      <div class="container">
+        <div class="solution-hero__inner">
+          <div class="solution-hero__content" data-animate>
+            <h1 class="solution-hero__title">The<br><span style="white-space: nowrap;">facts.<span class="solution-hero__asterisk">*</span></span></h1>
+            <p class="solution-hero__subtitle"><span class="solution-hero__subtitle-asterisk">*</span>everything about Stored in one place, from pricing to people. Kept current, last updated <time datetime="2026-11-30">30 November 2026</time>.</p>
+            <div class="solution-hero__actions">
+              <a href="https://s.joinstored.com/portal/login/initialregistration/index.html" class="btn btn--primary btn--lg btn--icon-right">
+                Sign up now
+              </a>
+              <a href="#below-hero" class="btn btn--secondary btn--lg">Read the facts</a>
+            </div>
+          </div>
+          <div data-streak="blurple" class="solution-hero__visual">
+            <div class="glance">
+              <div class="glance__head"><b>Stored at a glance</b><span>Nov 2026</span></div>
+              <dl class="glance__list">
+                  <div class="glance__row"><dt>Founded</dt><dd>2022</dd></div>
+                  <div class="glance__row glance__row--hi"><dt>Card rate</dt><dd>1% flat</dd></div>
+                  <div class="glance__row"><dt>Settled</dt><dd>Next working day</dd></div>
+                  <div class="glance__row"><dt>Payment volume</dt><dd>$1bn+ a year</dd></div>
+                  <div class="glance__row"><dt>Team</dt><dd>65+ people</dd></div>
+              </dl>
+            </div>
           </div>
         </div>
+      </div>
+      <a href="#below-hero" class="scroll-hint" aria-label="Scroll down">
+        <span class="scroll-hint__text">Scroll</span>
+        <svg class="scroll-hint__icon" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.6"/>
+          <circle class="scroll-hint__wheel" cx="8" cy="7" r="1.6" fill="currentColor"/>
+        </svg>
+      </a>
+    </section>
 
-        <div class="legal-content" data-animate>
-          <p>The plain facts about Stored, in one place. Each one is also stated on the page it links to. If another source disagrees with this page, this page is the current version.</p>
+    <div class="marquee">
+      <div class="marquee__track">
+        <span class="marquee__item">FOUNDED 2022 <span class="marquee__separator">&rarr;</span></span>
+        <span class="marquee__item">1% FLAT <span class="marquee__separator">&rarr;</span></span>
+        <span class="marquee__item">NEXT WORKING DAY <span class="marquee__separator">&rarr;</span></span>
+        <span class="marquee__item">ONE ACCOUNT <span class="marquee__separator">&rarr;</span></span>
+        <span class="marquee__item">IN PERSON <span class="marquee__separator">&rarr;</span></span>
+        <span class="marquee__item">ONLINE <span class="marquee__separator">&rarr;</span></span>
+      </div>
+    </div>
 
-          <h2 id="company">1. The company</h2>
-          <ul>
-            <li>Stored is a UK payments company. It helps businesses take payment however and wherever their customers want to pay, through one account. <a href="/about">About Stored</a></li>
-            <li>Stored was founded in 2022 by Danny Howe and Lee Hart.</li>
-            <li>Danny Howe spent eleven years at WorldFirst (Alipay), rising to Managing Director. Lee Hart spent nine years at Clover (Fiserv), rising to General Manager.</li>
-            <li>Stored&rsquo;s Chairman is Jonathan Quin, who co-founded WorldFirst.</li>
-            <li>More than 65 people work at Stored.</li>
-            <li>In October 2026, Stored reached $1 billion in annualised payment volume.</li>
-            <li>Since 2026, Stored has powered Worldpay&rsquo;s payment links. <a href="/partners">Partners</a></li>
-            <li>In 2024, Stored was named in the Startups 100 and was a finalist for London&rsquo;s Fintech Startup of the Year.</li>
-            <li>Stored is rated <span data-trustpilot-rating>4.9</span> out of 5 on Trustpilot, where it is listed under joinstored.com.</li>
-            <li>The website is storedpayments.com. Stored&rsquo;s email addresses use joinstored.com.</li>
-          </ul>
-
-          <h2 id="products">2. Ways to take payment</h2>
-          <p>Stored covers payments in person, online, by link, by phone and by invoice, all in one account.</p>
-          <ul>
-            <li><a href="/card-machines">Card machines</a>: countertop, portable and 4G card machines, pre-configured before they arrive.</li>
-            <li><a href="/epos-system">POS</a>: an EPOS system for counter, table and bookings, with stock, staff and reporting built in.</li>
-            <li><a href="/payment-gateway">Payment gateway</a>: accept cards, Apple Pay and Google Pay on your website, with 3D Secure built in.</li>
-            <li><a href="/online-checkout">Hosted checkout</a>: a branded checkout to share on social media, WhatsApp, email or QR code, without a website or developer.</li>
-            <li><a href="/payment-links">Pay by link</a>: payment links sent by text, email or WhatsApp, tracked live, with automatic reminders.</li>
-            <li><a href="/online-invoicing">Invoicing</a>: online invoices with a pay now button built in.</li>
-            <li><a href="/virtual-terminal">Virtual terminal</a>: card payments taken over the phone, with no card machine needed.</li>
-            <li><a href="/bulk-payment-links">Bulk payments</a>: hundreds of payment links sent at once from a spreadsheet, PDFs or Word documents.</li>
-            <li><a href="/sell-tickets-online">Tickets and events</a>: tickets sold by link or QR code and scanned in on the door with a phone.</li>
-            <li><a href="/gift-vouchers">Gift vouchers</a>: branded digital gift vouchers, sold online or over the counter and redeemed in store or online.</li>
-          </ul>
-
-          <h2 id="pricing">3. Pricing</h2>
-          <ul>
-            <li>Businesses taking under &pound;200,000 a year in card payments pay one flat blended rate of 1%, in person and online. <a href="/pricing">Pricing</a></li>
-            <li>Above &pound;200,000 a year, Stored quotes a bespoke rate from three months of statements, either interchange-plus or blended, with a named account manager.</li>
-            <li>Commercial and international cards: a business can pass the extra cost on to the customer or ask for another card, so it never pays more than 1% in processing fees. A business that chooses to absorb these fees pays 2.5% on those cards.</li>
-            <li>Card machines are free for businesses processing &pound;100,000 or more a year. Below that, they start from &pound;16 a month.</li>
-            <li>Stored charges no authorisation fees, no PCI fees, no monthly minimums and no setup fees.</li>
-            <li>Published-rate accounts run on a 30-day rolling basis, with no early-termination fee and no price rises mid-contract.</li>
-          </ul>
-
-          <h2 id="settlement">4. Getting paid</h2>
-          <ul>
-            <li>Card payments are settled into the business&rsquo;s bank account the next working day.</li>
-            <li>Payments from every channel arrive in one Stored account.</li>
-            <li>Support comes from people, by phone, including a named account manager on bespoke accounts. <a href="/contact">Contact</a></li>
-          </ul>
-
-          <h2 id="customers">5. Who uses Stored</h2>
-          <ul>
-            <li>Stored works with businesses of every size across <a href="/hospitality-payment-solutions">hospitality</a>, <a href="/beauty-wellness-payment-solutions">beauty and wellness</a>, <a href="/retail-payment-solutions">retail</a>, <a href="/payments-for-tradespeople">trades</a>, <a href="/professional-services-payment-solutions">professional services</a>, <a href="/b2b-payment-solutions">B2B</a> and <a href="/wholesale-payment-solutions">wholesale</a>.</li>
-            <li>Cheeky Clucker, a bar and restaurant, uses Stored payment links on social media and its website to take payment upfront for its events. <a href="/case-studies/cheeky-clucker">Read the case study</a></li>
-          </ul>
-
-          <h2 id="start">6. How to start</h2>
-          <ul>
-            <li>Sign up on the <a href="https://s.joinstored.com/portal/login/initialregistration/index.html">Stored registration page</a>.</li>
-            <li><a href="/book-a-demo">Book a demo</a>: 20 minutes with a payments specialist on terminals, checkout and the platform.</li>
-            <li>Businesses over &pound;200,000 a year can <a href="/compare-costs">compare costs</a> by sending three months of statements.</li>
-          </ul>
-
-          <h2 id="not-yet">7. Not available yet</h2>
-          <ul>
-            <li>Subscriptions (recurring billing on a regular cycle) are coming soon. They are not live yet.</li>
-          </ul>
+    <section class="section facts" id="below-hero">
+      <div class="container">
+        <div class="facts__inner">
+          <p class="facts__note">Every fact here is also stated on the page it links to. If another source disagrees with this page, this page is the current version.</p>
+          <section class="facts__group" id="company" data-animate>
+            <div class="facts__count">01 / 07</div>
+            <h2 class="facts__title">The company.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt>What Stored is</dt><dd>A UK payments company. Stored helps businesses take payment however and wherever their customers want to pay, through one account.</dd></div>
+              <div class="facts__row"><dt>Founded</dt><dd>2022, by Danny Howe and Lee Hart.</dd></div>
+              <div class="facts__row"><dt>Founders</dt><dd>Danny Howe spent eleven years at WorldFirst (Alipay), rising to Managing Director. Lee Hart spent nine years at Clover (Fiserv), rising to General Manager.</dd></div>
+              <div class="facts__row"><dt>Chairman</dt><dd>Jonathan Quin, co-founder of WorldFirst.</dd></div>
+              <div class="facts__row"><dt>Team</dt><dd>More than 65 people.</dd></div>
+              <div class="facts__row"><dt>Payment volume</dt><dd>$1 billion a year in annualised payment volume, reached in October 2026.</dd></div>
+              <div class="facts__row"><dt>Partnership</dt><dd>Stored powers Worldpay&rsquo;s payment links, since 2026.</dd></div>
+              <div class="facts__row"><dt>Recognition</dt><dd>Named in the Startups 100 in 2024, and a finalist for London&rsquo;s Fintech Startup of the Year.</dd></div>
+              <div class="facts__row"><dt>Customer rating</dt><dd><span data-trustpilot-rating>4.9</span> out of 5 on <a href="https://uk.trustpilot.com/review/joinstored.com">Trustpilot</a>, listed under joinstored.com.</dd></div>
+              <div class="facts__row"><dt>Website and email</dt><dd>storedpayments.com. Stored&rsquo;s email addresses use joinstored.com.</dd></div>
+            </dl>
+            <p class="facts__source">Source: <a href="/about">About</a>, <a href="/partners">Partners</a>.</p>
+          </section>
+          <section class="facts__group" id="products" data-animate>
+            <div class="facts__count">02 / 07</div>
+            <h2 class="facts__title">Ways to take payment.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt><a href="/card-machines">Card machines</a></dt><dd>Countertop, portable and 4G card machines, pre-configured before they arrive.</dd></div>
+              <div class="facts__row"><dt><a href="/epos-system">POS</a></dt><dd>An EPOS system for counter, table and bookings, with stock, staff and reporting built in.</dd></div>
+              <div class="facts__row"><dt><a href="/payment-gateway">Payment gateway</a></dt><dd>Cards, Apple Pay and Google Pay on your website, with 3D Secure built in.</dd></div>
+              <div class="facts__row"><dt><a href="/online-checkout">Hosted checkout</a></dt><dd>A branded checkout to share on social media, WhatsApp, email or QR code. No website or developer needed.</dd></div>
+              <div class="facts__row"><dt><a href="/payment-links">Pay by link</a></dt><dd>Payment links sent by text, email or WhatsApp, tracked live, with automatic reminders.</dd></div>
+              <div class="facts__row"><dt><a href="/online-invoicing">Invoicing</a></dt><dd>Online invoices with a pay now button built in.</dd></div>
+              <div class="facts__row"><dt><a href="/virtual-terminal">Virtual terminal</a></dt><dd>Card payments taken over the phone, with no card machine needed.</dd></div>
+              <div class="facts__row"><dt><a href="/bulk-payment-links">Bulk payments</a></dt><dd>Hundreds of payment links sent at once from a spreadsheet, PDFs or Word documents.</dd></div>
+              <div class="facts__row"><dt><a href="/sell-tickets-online">Tickets and events</a></dt><dd>Tickets sold by link or QR code and scanned in on the door with a phone.</dd></div>
+              <div class="facts__row"><dt><a href="/gift-vouchers">Gift vouchers</a></dt><dd>Branded digital gift vouchers, sold online or over the counter and redeemed in store or online.</dd></div>
+            </dl>
+          </section>
+          <section class="facts__group" id="pricing" data-animate>
+            <div class="facts__count">03 / 07</div>
+            <h2 class="facts__title">Pricing.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt>Under &pound;200,000 a year</dt><dd>One flat blended rate of 1% on card payments, in person and online.</dd></div>
+              <div class="facts__row"><dt>Over &pound;200,000 a year</dt><dd>A bespoke rate from three months of statements, interchange-plus or blended, with a named account manager.</dd></div>
+              <div class="facts__row"><dt>Commercial and international cards</dt><dd>Pass the extra cost on to the customer, or ask for another card, and never pay more than 1% in processing fees. Absorb it instead and those cards cost 2.5%.</dd></div>
+              <div class="facts__row"><dt>Card machines</dt><dd>Free when you process &pound;100,000 or more a year. Below that, from &pound;16 a month.</dd></div>
+              <div class="facts__row"><dt>Fees Stored doesn&rsquo;t charge</dt><dd>Authorisation fees, PCI fees, monthly minimums and setup fees.</dd></div>
+              <div class="facts__row"><dt>Contract</dt><dd>30-day rolling on the published rate, with no early-termination fee and no price rises mid-contract.</dd></div>
+            </dl>
+            <p class="facts__source">Source: <a href="/pricing">Pricing</a>.</p>
+          </section>
+          <section class="facts__group" id="settlement" data-animate>
+            <div class="facts__count">04 / 07</div>
+            <h2 class="facts__title">Getting paid.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt>Settlement</dt><dd>Card payments reach your bank account the next working day.</dd></div>
+              <div class="facts__row"><dt>One account</dt><dd>Payments from every channel arrive in one Stored account.</dd></div>
+              <div class="facts__row"><dt>Support</dt><dd>Real people, by phone. Bespoke accounts have a named account manager.</dd></div>
+            </dl>
+            <p class="facts__source">Source: <a href="/">Home</a>, <a href="/contact">Contact</a>.</p>
+          </section>
+          <section class="facts__group" id="customers" data-animate>
+            <div class="facts__count">05 / 07</div>
+            <h2 class="facts__title">Who uses Stored.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt>Sectors</dt><dd>Businesses of every size across <a href="/hospitality-payment-solutions">hospitality</a>, <a href="/beauty-wellness-payment-solutions">beauty and wellness</a>, <a href="/retail-payment-solutions">retail</a>, <a href="/payments-for-tradespeople">trades</a>, <a href="/professional-services-payment-solutions">professional services</a>, <a href="/b2b-payment-solutions">B2B</a> and <a href="/wholesale-payment-solutions">wholesale</a>.</dd></div>
+              <div class="facts__row"><dt>Case study</dt><dd><a href="/case-studies/cheeky-clucker">Cheeky Clucker</a>, a bar and restaurant, takes payment upfront for its events with Stored payment links on social media and its website.</dd></div>
+            </dl>
+          </section>
+          <section class="facts__group" id="start" data-animate>
+            <div class="facts__count">06 / 07</div>
+            <h2 class="facts__title">How to start.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt>Sign up</dt><dd><a href="https://s.joinstored.com/portal/login/initialregistration/index.html">Register on the Stored portal</a>.</dd></div>
+              <div class="facts__row"><dt>Book a demo</dt><dd><a href="/book-a-demo">20 minutes with a payments specialist</a> on terminals, checkout and the platform.</dd></div>
+              <div class="facts__row"><dt>Over &pound;200,000 a year</dt><dd>Send three months of statements to <a href="/compare-costs">compare costs</a>.</dd></div>
+            </dl>
+          </section>
+          <section class="facts__group" id="not-yet" data-animate>
+            <div class="facts__count">07 / 07</div>
+            <h2 class="facts__title">Not available yet.</h2>
+            <dl class="facts__list">
+              <div class="facts__row"><dt>Subscriptions</dt><dd>Recurring billing on a regular cycle. Coming soon, not live yet.</dd></div>
+            </dl>
+            <p class="facts__source">Source: <a href="/about">About</a>.</p>
+          </section>
         </div>
       </div>
     </section>
