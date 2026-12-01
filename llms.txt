@@ -2,11 +2,13 @@
 
 > Stored is a UK payments company, founded in 2022. It helps businesses take payment however and wherever their customers want to pay: in person, online, by link, by phone and by invoice, through one account. Card payments under £200,000 a year cost one flat blended rate of 1%, and payments are settled the next working day.
 
+Stored is the trading name of STORED. TECH LTD, registered in England and Wales, company number 14018231. Payments are processed by Stored's regulated acquiring partners, including Worldpay, Cashflows and Stripe. Stored accepts Visa, Mastercard, American Express, Apple Pay and Google Pay. Contracts on the published rate run 18 months with no price rises.
+
 The website is storedpayments.com. Stored's email addresses and Trustpilot listing use joinstored.com.
 
 ## Facts
 
-- [The facts about Stored](https://www.storedpayments.com/facts): the company, products, pricing, settlement and who uses Stored, kept current in one place.
+- [The facts about Stored](https://www.storedpayments.com/facts): the company, products, pricing, payouts, support, approval times and who uses Stored, kept current in one place.
 
 ## Key pages
 
