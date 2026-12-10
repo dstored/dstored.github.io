@@ -57,18 +57,15 @@
       .pillars-grid > .pillar-card .card__title { font-size: var(--text-3xl); }
     }
 
-    /* Seven sectors: four across then three on desktop, pairs on tablet
-       with the last card full width, so no row is left with one card */
+    /* Eight sectors: two rows of four on desktop, pairs on tablet */
     @media (min-width: 1360px) {
       .pillars-grid { grid-template-columns: repeat(12, 1fr); }
       .pillars-grid > .pillar-card { grid-column: span 3; }
-      .pillars-grid > .pillar-card:nth-child(n+5) { grid-column: span 4; }
       .pillars-grid > .pillar-card .card__title { font-size: var(--text-3xl); }
     }
     @media (min-width: 769px) and (max-width: 1359px) {
       .pillars-grid { grid-template-columns: repeat(2, 1fr); }
       .pillars-grid > .pillar-card .card__title { font-size: var(--text-3xl); }
-      .pillars-grid > .pillar-card:last-child { grid-column: span 2; }
     }
 
     /* Shorter laptop screens: same compression as the homepage hero,
@@ -240,6 +237,12 @@
               <span class="mega-menu__link-desc">Salons, spas &amp; clinics</span>
             </div>
           </a>
+          <a href="/private-healthcare-payment-solutions" class="mega-menu__link">
+            <div class="mega-menu__link-text">
+              <span class="mega-menu__link-title">Private healthcare</span>
+              <span class="mega-menu__link-desc">Clinics, consultants &amp; specialists</span>
+            </div>
+          </a>
           <a href="/retail-payment-solutions" class="mega-menu__link">
             <div class="mega-menu__link-text">
               <span class="mega-menu__link-title">Retail</span>
@@ -369,6 +372,7 @@
           <div class="mobile-nav__subgroup-links" id="mnav-consumer-facing">
             <a href="/hospitality-payment-solutions" class="mobile-nav__link">Hospitality</a>
             <a href="/beauty-wellness-payment-solutions" class="mobile-nav__link">Beauty &amp; wellness</a>
+            <a href="/private-healthcare-payment-solutions" class="mobile-nav__link">Private healthcare</a>
             <a href="/retail-payment-solutions" class="mobile-nav__link">Retail</a>
           </div>
         </div>
@@ -448,7 +452,7 @@
       <div class="container">
         <div class="section-header section-header--center section-header--tight section-header--wide" data-animate>
           <div class="section-header__overline">SECTORS</div>
-          <h2 class="section-header__title">Seven sectors. <span class="highlight">One account.</span></h2>
+          <h2 class="section-header__title">Eight sectors. <span class="highlight">One account.</span></h2>
           <p class="section-header__subtitle">Pick your sector and see how Stored fits it.</p>
         </div>
 
@@ -456,7 +460,7 @@
           <a href="/hospitality-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/hospitality/hero.jpg?v=3" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">01 / 07</span>
+              <span class="card__label">01 / 08</span>
               <h3 class="card__title">Hospitality.</h3>
               <p class="card__text">Restaurants, bars and caf&eacute;s. Fast terminals and POS built for service.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
@@ -465,16 +469,25 @@
           <a href="/beauty-wellness-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/beauty-wellness/hero.jpg?v=2" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">02 / 07</span>
+              <span class="card__label">02 / 08</span>
               <h3 class="card__title">Beauty &amp; wellness.</h3>
               <p class="card__text">Salons, spas and clinics. Deposits by link, cards at the chair.</p>
+              <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+          <a href="/private-healthcare-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
+            <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/private-healthcare/hero.jpg" alt="" loading="lazy"></div>
+            <div class="pillar-card__body">
+              <span class="card__label">03 / 08</span>
+              <h3 class="card__title">Private healthcare.</h3>
+              <p class="card__text">Clinics, consultants and specialists. Deposits at booking, balances and bills by link.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
             </div>
           </a>
           <a href="/retail-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/retail/hero.jpg?v=4" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">03 / 07</span>
+              <span class="card__label">04 / 08</span>
               <h3 class="card__title">Retail.</h3>
               <p class="card__text">Single shops to multi-store. POS and terminals with one view of takings.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
@@ -483,7 +496,7 @@
           <a href="/payments-for-tradespeople" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/services/hero.jpg" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">04 / 07</span>
+              <span class="card__label">05 / 08</span>
               <h3 class="card__title">Trades.</h3>
               <p class="card__text">Tradespeople and field teams. Get paid on the doorstep, by link or by invoice.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
@@ -492,7 +505,7 @@
           <a href="/professional-services-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/professional-services/hero.jpg" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">05 / 07</span>
+              <span class="card__label">06 / 08</span>
               <h3 class="card__title">Professional services.</h3>
               <p class="card__text">Accountants, agencies and consultants. A payment link with every invoice, or the card taken on a call.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
@@ -501,7 +514,7 @@
           <a href="/b2b-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/b2b/hero.jpg" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">06 / 07</span>
+              <span class="card__label">07 / 08</span>
               <h3 class="card__title">B2B.</h3>
               <p class="card__text">Invoices with a pay button, card payments by phone, every receipt tracked.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
@@ -510,7 +523,7 @@
           <a href="/wholesale-payment-solutions" class="card card--dark pillar-card pillar-card--glimpse">
             <div class="pillar-card__stage pillar-card__stage--photo" aria-hidden="true"><img src="/assets/images/sectors/wholesale/hero.jpg" alt="" loading="lazy"></div>
             <div class="pillar-card__body">
-              <span class="card__label">07 / 07</span>
+              <span class="card__label">08 / 08</span>
               <h3 class="card__title">Wholesale.</h3>
               <p class="card__text">Bulk invoice runs, trade counter cards, payments tracked to the account.</p>
               <span class="card__link">Explore <span class="pillar-card__btn" aria-hidden="true">&rarr;</span></span>
@@ -583,6 +596,7 @@
           <div class="footer__links">
             <a href="/hospitality-payment-solutions" class="footer__link">Hospitality</a>
             <a href="/beauty-wellness-payment-solutions" class="footer__link">Beauty &amp; wellness</a>
+            <a href="/private-healthcare-payment-solutions" class="footer__link">Private healthcare</a>
             <a href="/retail-payment-solutions" class="footer__link">Retail</a>
             <a href="/payments-for-tradespeople" class="footer__link">Trades</a>
             <a href="/professional-services-payment-solutions" class="footer__link">Professional services</a>
