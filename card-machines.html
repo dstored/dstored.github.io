@@ -490,9 +490,9 @@
 
     .pd-qr {
       display: block;
-      width: 120px;
-      height: 120px;
-      margin: 26px auto 8px;
+      width: 176px;
+      height: 176px;
+      margin: 22px auto 8px;
     }
 
     .pd-qr-label {
@@ -642,6 +642,29 @@
         flex-shrink: 0;
       }
     }
+    /* Processing: a one-second load screen between taking the payment and
+       Payment successful (Danny, 10 Dec 2026) */
+    .pd-loading {
+      display: flex;
+      justify-content: center;
+      margin: 64px 0 30px;
+    }
+
+    .pd-spinner {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 7px solid #EDE7FF;
+      border-top-color: var(--blurple);
+      animation: pd-spin 0.8s linear infinite;
+    }
+
+    @keyframes pd-spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pd-spinner { animation-duration: 2.4s; }
+    }
+
     /* Headline-to-subtitle gap: the same visible space (0.275em of ink) on
        every hero, set from each headline's own descenders (Danny, 18 Nov 2026) */
     @media (min-width: 769px) and (max-height: 900px) { html body .solution-hero__title { margin-bottom: 0.156em !important; } }
@@ -1039,6 +1062,12 @@
                       </div>
                       <div class="pd-tap__label">Tap card or phone</div>
                       <div class="pd-footnote">Insert card for Chip &amp; PIN</div>
+                    </div>
+                    <!-- Processing payment, one second -->
+                    <div class="hero__card-state phone-demo__screen" data-hold="1000">
+                      <div class="pd-amount"><span class="pd-amount__currency">&#163;</span>25.00</div>
+                      <div class="pd-loading"><span class="pd-spinner"></span></div>
+                      <div class="pd-tap__label">Processing payment</div>
                     </div>
                     <!-- State 3: payment successful, as in the app -->
                     <div class="hero__card-state phone-demo__screen">
