@@ -592,7 +592,14 @@ function initFloatingCardCycle() {
     }, hold);
   }
 
-  customCards.forEach(d => setInterval(() => advance(d), d.hold));
+  // A state can set its own hold with data-hold (ms); the rest use the card's
+  customCards.forEach(d => {
+    const tick = () => {
+      advance(d);
+      setTimeout(tick, parseInt(d.states[d.current].dataset.hold, 10) || d.hold);
+    };
+    setTimeout(tick, parseInt(d.states[0].dataset.hold, 10) || d.hold);
+  });
 }
 
 /* ─── Phone carousel — on phones a [data-phone-carousel] grid becomes one
