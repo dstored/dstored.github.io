@@ -3044,45 +3044,124 @@ div.pillar-card:not(:has(a)) .card__text {
 
 .glimpse__muted { color: var(--mute); }
 
-/* Card machine */
+/* Card machine: the Stored terminal app. Keypad with the amount keyed in;
+   on hover it moves to the payment-successful screen (Danny, 10 Dec 2026). */
 .glimpse.glimpse--terminal {
-  width: 196px;
-  padding: 20px 18px 16px;
+  position: relative;
+  width: 168px;
+  padding: 12px 12px 12px;
   text-align: center;
+  color: var(--ink);
+  overflow: hidden;
 }
 
-.glimpse__amount {
+.glimpse__pos-amount {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.glimpse__pos-amount small {
+  font-size: 15px;
+  color: var(--mute);
+  margin-right: 3px;
+  vertical-align: 3px;
+}
+
+.glimpse__keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.glimpse__keys i {
+  font-style: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 19px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 19px;
+  border-bottom: 1px solid #E3E6EC;
+}
+
+.glimpse__keys i:nth-child(3n + 2) {
+  border-left: 1px solid #E3E6EC;
+  border-right: 1px solid #E3E6EC;
+}
+
+.glimpse__keys i:nth-last-child(-n + 3) { border-bottom: 0; }
+
+.glimpse__keys svg {
+  display: block;
+  width: 12px;
+  height: 9px;
+}
+
+.glimpse__take {
+  display: block;
+  margin-top: 8px;
+  border-radius: 8px;
+  padding: 7px;
+  background: var(--blurple);
+  color: var(--white);
+  font-size: 11px;
   font-weight: 600;
 }
 
-.glimpse__amount small {
-  font-size: inherit;
-  vertical-align: baseline;
-  margin-right: 1px;
+.glimpse__pos-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  background: var(--white);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.glimpse--terminal .glimpse__hint {
+.glimpse__pos-done .glimpse__take { margin-top: auto; }
+
+.glimpse__pos-ok {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   font-size: 11px;
-  white-space: nowrap;
-  margin: 4px 0 8px;
+  font-weight: 600;
 }
 
-.glimpse--terminal .glimpse__contactless {
-  display: block;
-  box-sizing: border-box;
-  width: 38px;
-  height: 38px;
-  margin: 0 auto;
-  padding: 8px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--white);
-  transition: background 0.25s ease;
+.glimpse__pos-ok svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 
-.pillar-card--glimpse:hover .glimpse--terminal .glimpse__contactless { background: var(--blurple); }
+.glimpse__pos-done .glimpse__pos-amount { margin: 4px 0 2px; }
+
+.glimpse__pos-card {
+  font-size: 10px;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.glimpse__pos-card b {
+  font-style: italic;
+  font-weight: 800;
+  color: #1A1F71;
+  margin-right: 4px;
+}
+
+.pillar-card--glimpse:hover .glimpse__pos-done { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glimpse__pos-done { transition: none; }
+}
 
 /* Card form: hosted checkout, virtual terminal */
 .glimpse.glimpse--form { width: 240px; }
@@ -3494,8 +3573,7 @@ div.pillar-card:not(:has(a)) .card__text {
   .glimpse__pill, .glimpse__pill > span, .glimpse__pill i, .glimpse__btn,
   .glimpse__pay, .glimpse__qr-svg, .glimpse__qr-tick, .glimpse__qr-tick path,
   .glimpse__qr-label > span, .glimpse__dot, .glimpse__voucher-top,
-  .glimpse__chips i, .pillar-card__stage--photo img,
-  .glimpse--terminal .glimpse__contactless {
+  .glimpse__chips i, .pillar-card__stage--photo img {
     transition: none;
   }
 }
