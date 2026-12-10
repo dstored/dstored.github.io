@@ -149,8 +149,8 @@
     }
 
     .phone-demo__screen {
-      /* A whisper lighter than the site's paper, for marginal contrast */
-      background: #F6F3EC;
+      /* White, as in the Stored app (Danny, 10 Dec 2026) */
+      background: #FFFFFF;
       min-height: 588px;
       padding: 52px 18px 20px;
       display: flex;
@@ -160,7 +160,8 @@
 
     .pd-amount {
       text-align: center;
-      font-size: 40px;
+      font-family: var(--font-display);
+      font-size: 46px;
       font-weight: 700;
       letter-spacing: -1px;
       color: var(--ink);
@@ -168,40 +169,60 @@
     }
 
     .pd-amount__currency {
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 700;
-      vertical-align: 8px;
-      margin-right: 3px;
+      color: var(--mute);
+      vertical-align: 6px;
+      margin-right: 6px;
     }
 
+    /* Flat keypad divided by hairlines, as in the app */
     .pd-keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      gap: 0;
+      margin-left: -18px;
+      margin-right: -18px;
       /* Keypad and CTAs sink to the foot of the screen; amount stays put */
       margin-top: auto;
       margin-bottom: 18px;
     }
 
     .pd-keypad button {
-      height: 50px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #FFFFFF;
       border: none;
-      border-radius: 12px;
+      border-bottom: 1px solid #E3E6EC;
+      border-radius: 0;
       font-family: var(--font-body);
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 20px;
+      font-weight: 500;
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(11, 27, 51, 0.07);
       pointer-events: none;
+    }
+
+    .pd-keypad button:nth-child(3n + 2) {
+      border-left: 1px solid #E3E6EC;
+      border-right: 1px solid #E3E6EC;
+    }
+
+    .pd-keypad button:nth-last-child(-n + 3) { border-bottom: 0; }
+
+    .pd-keypad svg {
+      display: block;
+      width: 22px;
+      height: 16px;
     }
 
     .pd-cta {
       height: 46px;
       border-radius: 12px;
-      background: var(--hot);
+      background: var(--blurple);
       color: #FFFFFF;
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -210,19 +231,19 @@
 
     /* The CTA presses (darker pink + slight shrink) just before the
        cycle moves to the tap screen: cause, then effect */
-    .phone-demo .hero__card-state.is-active .pd-cta:not(.pd-cta--outline) {
+    .phone-demo .hero__card-state.is-active .pd-cta:not(.pd-cta--outline):not(.pd-cta--new) {
       animation: pd-press 4s ease forwards;
     }
 
     @keyframes pd-press {
-      0%, 80% { background: var(--hot); transform: scale(1); }
-      86%, 94% { background: var(--blurple); transform: scale(0.96); }
-      100% { background: var(--blurple); transform: scale(0.96); }
+      0%, 80% { background: var(--blurple); transform: scale(1); }
+      86%, 94% { background: #5A33E6; transform: scale(0.96); }
+      100% { background: #5A33E6; transform: scale(0.96); }
     }
 
     /* Inactive screens hold their end states so fade-outs never snap back */
-    .phone-demo .hero__card-state:not(.is-active) .pd-cta:not(.pd-cta--outline) {
-      background: var(--blurple);
+    .phone-demo .hero__card-state:not(.is-active) .pd-cta:not(.pd-cta--outline):not(.pd-cta--new) {
+      background: #5A33E6;
       transform: scale(0.96);
     }
 
@@ -258,23 +279,23 @@
     .phone-demo .hero__card-state.is-active .pd-key-0 { animation: pd-key-c 4s ease both; }
 
     @keyframes pd-key-a {
-      0%, 12% { background: #FFFFFF; transform: scale(1); }
-      14%, 16% { background: #C8D1DC; transform: scale(0.93); }
-      19%, 100% { background: #FFFFFF; transform: scale(1); }
+      0%, 12% { background: #FFFFFF; transform: none; }
+      14%, 16% { background: #EEF0F4; transform: none; }
+      19%, 100% { background: #FFFFFF; transform: none; }
     }
 
     @keyframes pd-key-b {
-      0%, 28% { background: #FFFFFF; transform: scale(1); }
-      30%, 32% { background: #C8D1DC; transform: scale(0.93); }
-      35%, 100% { background: #FFFFFF; transform: scale(1); }
+      0%, 28% { background: #FFFFFF; transform: none; }
+      30%, 32% { background: #EEF0F4; transform: none; }
+      35%, 100% { background: #FFFFFF; transform: none; }
     }
 
     @keyframes pd-key-c {
-      0%, 44% { background: #FFFFFF; transform: scale(1); }
-      46%, 48% { background: #C8D1DC; transform: scale(0.93); }
-      51%, 60% { background: #FFFFFF; transform: scale(1); }
-      62%, 64% { background: #C8D1DC; transform: scale(0.93); }
-      67%, 100% { background: #FFFFFF; transform: scale(1); }
+      0%, 44% { background: #FFFFFF; transform: none; }
+      46%, 48% { background: #EEF0F4; transform: none; }
+      51%, 60% { background: #FFFFFF; transform: none; }
+      62%, 64% { background: #EEF0F4; transform: none; }
+      67%, 100% { background: #FFFFFF; transform: none; }
     }
 
     /* Subtle motion in the three-steps illustrations, homepage style */
@@ -312,7 +333,7 @@
     @media (prefers-reduced-motion: reduce) {
       .anim-open, .anim-bob, .anim-total,
       .solution-hero__visual,
-      .phone-demo .hero__card-state.is-active .pd-cta:not(.pd-cta--outline),
+      .phone-demo .hero__card-state.is-active .pd-cta:not(.pd-cta--outline):not(.pd-cta--new),
       .phone-demo .hero__card-state.is-active .pd-amount__step,
       .phone-demo .hero__card-state.is-active .pd-key-2,
       .phone-demo .hero__card-state.is-active .pd-key-5,
@@ -349,13 +370,13 @@
       justify-content: center;
     }
 
-    /* Pale halo pulses gently; the pink core stays still */
+    /* Pale halo pulses gently; the blurple core stays still */
     .pd-tap__ring::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: rgba(235, 24, 87, 0.14);
+      background: rgba(110, 68, 255, 0.14);
       animation: pd-pulse 2s var(--ease-in-out, ease-in-out) infinite;
     }
 
@@ -373,7 +394,7 @@
     .pd-tap__ring svg {
       width: 96px;
       height: 96px;
-      background: var(--hot);
+      background: var(--blurple);
       border-radius: 50%;
       padding: 24px;
       box-sizing: border-box;
@@ -432,6 +453,75 @@
       from { stroke-dashoffset: 27; }
       to { stroke-dashoffset: 0; }
     }
+
+    /* Approved screen, as in the app: tick and words on one line, amount,
+       card, receipt QR, receipt options, New sale */
+    .pd-ok {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pd-ok .pd-success { margin: 0; }
+    .pd-ok .pd-success svg { width: 26px; height: 26px; }
+
+    .pd-paid-amount { margin: 10px 0 4px; font-size: 42px; }
+    .pd-paid-amount .pd-amount__currency { font-size: inherit; color: inherit; vertical-align: baseline; margin-right: 0; }
+
+    .pd-card {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .pd-card b {
+      font-style: italic;
+      font-weight: 800;
+      color: #1A1F71;
+      margin-right: 8px;
+      letter-spacing: 0;
+    }
+
+    .pd-qr {
+      display: block;
+      width: 120px;
+      height: 120px;
+      margin: 26px auto 8px;
+    }
+
+    .pd-qr-label {
+      text-align: center;
+      font-size: 11px;
+      color: var(--mute);
+    }
+
+    .pd-receipt-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: auto 0 10px;
+    }
+
+    .pd-receipt-opts span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 40px;
+      border: 1px solid #D5DAE2;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .pd-receipt-opts svg { width: 14px; height: 14px; }
 
     .pd-receipt {
       background: #FFFFFF;
@@ -907,7 +997,7 @@
               <div data-streak="blurple" class="solution-hero__visual">
                 <div class="hero-blob" aria-hidden="true"><svg viewBox="0 0 500 500"><path d="M488.3 250.0C487.6 261.1 486.5 272.1 484.7 283.0C482.8 293.8 480.5 304.7 477.4 315.2C474.4 325.8 470.6 336.1 466.3 346.3C462.1 356.5 457.4 366.6 451.9 376.2C446.5 385.8 440.1 395.0 433.4 403.9C426.7 412.8 419.5 421.5 411.8 429.7C404.0 437.8 395.8 446.0 386.8 452.8C377.8 459.6 367.7 465.4 357.5 470.4C347.3 475.4 336.5 479.5 325.7 482.8C314.8 486.2 303.6 488.7 292.4 490.5C281.2 492.4 269.8 493.5 258.5 493.9C247.2 494.3 235.8 493.9 224.5 492.9C213.2 491.9 201.9 490.0 190.7 487.7C179.6 485.4 168.4 482.7 157.4 479.1C146.5 475.6 135.5 471.4 125.1 466.3C114.7 461.2 104.3 455.4 94.9 448.5C85.5 441.6 76.6 433.6 68.8 425.0C61.0 416.4 53.9 406.7 47.9 396.8C41.9 386.9 37.0 376.2 32.6 365.6C28.3 355.0 24.4 344.1 21.6 333.1C18.7 322.2 17.0 311.0 15.4 299.9C13.8 288.8 12.6 277.7 12.1 266.6C11.5 255.6 11.5 244.4 12.1 233.4C12.6 222.3 13.6 211.2 15.4 200.1C17.2 189.1 19.5 178.0 22.6 167.2C25.8 156.5 29.7 145.7 34.5 135.4C39.3 125.2 45.0 115.1 51.3 105.6C57.6 96.2 64.6 86.8 72.4 78.5C80.2 70.1 88.9 62.4 98.0 55.4C107.0 48.4 116.8 42.1 126.8 36.6C136.8 31.2 147.4 26.3 158.1 22.5C168.8 18.7 180.0 16.1 191.1 13.7C202.2 11.4 213.4 9.7 224.6 8.4C235.8 7.1 247.2 6.2 258.5 6.1C269.9 6.0 281.3 6.7 292.7 7.9C304.1 9.2 315.6 10.9 326.8 13.7C338.0 16.5 349.1 20.3 359.8 24.8C370.6 29.3 381.3 34.5 391.3 40.5C401.3 46.6 411.2 53.4 420.1 61.1C429.0 68.7 437.6 77.3 444.9 86.5C452.2 95.7 458.5 106.0 464.0 116.3C469.5 126.6 474.3 137.5 477.9 148.5C481.5 159.6 483.7 171.1 485.5 182.5C487.4 193.8 488.4 205.2 488.8 216.4C489.3 227.7 489.0 238.9 488.3 250.0Z" fill="var(--blurple)" stroke="#0B1B33" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
                 <div class="demo-sketch">
-                <div class="phone-demo" role="img" aria-label="The Stored payment app taking a &#163;25 payment: enter amount, tap card or phone, payment approved with receipt">
+                <div class="phone-demo" role="img" aria-label="The Stored payment app taking a &#163;25 payment: enter amount, tap card or phone, payment successful with receipt options">
                   <div class="phone-demo__screens" data-cycle-card data-cycle-interval="4000">
                     <!-- State 1: enter amount -->
                     <div class="hero__card-state is-active phone-demo__screen">
@@ -930,10 +1020,9 @@
                         <button type="button" tabindex="-1">9</button>
                         <button type="button" tabindex="-1">00</button>
                         <button type="button" tabindex="-1" class="pd-key-0">0</button>
-                        <button type="button" tabindex="-1" aria-label="Delete">&#9003;</button>
+                        <button type="button" tabindex="-1" aria-label="Delete"><svg viewBox="0 0 24 18" fill="currentColor"><path d="M8 0h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8L0 9z" fill="#3D4A5C"/><path d="M11 5l8 8M19 5l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
                       </div>
-                      <div class="pd-cta">Take card payment</div>
-                      <div class="pd-cta pd-cta--outline">Other payment methods</div>
+                      <div class="pd-cta">Take payment</div>
                     </div>
                     <!-- State 2: tap card or phone -->
                     <div class="hero__card-state phone-demo__screen">
@@ -951,25 +1040,23 @@
                       <div class="pd-tap__label">Tap card or phone</div>
                       <div class="pd-footnote">Insert card for Chip &amp; PIN</div>
                     </div>
-                    <!-- State 3: approved + receipt -->
+                    <!-- State 3: payment successful, as in the app -->
                     <div class="hero__card-state phone-demo__screen">
-                      <div class="pd-success">
-                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                          <circle cx="24" cy="24" r="24" style="fill: var(--green)"/>
-                          <path d="M15 24.5 L21 30.5 L33 17.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                      <div class="pd-ok">
+                        <div class="pd-success">
+                          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <circle cx="24" cy="24" r="24" style="fill: var(--green)"/>
+                            <path d="M15 24.5 L21 30.5 L33 17.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                        Payment successful
                       </div>
-                      <div class="pd-tap__label">Payment approved</div>
-                      <div class="pd-receipt">
-                        <div class="pd-receipt__row pd-receipt__row--total"><span>Total</span><strong>&#163;25.00</strong></div>
-                        <div class="pd-receipt__divider"></div>
-                        <div class="pd-receipt__row"><span>Card</span><strong>Visa &#8226;&#8226;&#8226;&#8226; 4321</strong></div>
-                        <div class="pd-receipt__row"><span>Type</span><strong>Contactless</strong></div>
-                        <div class="pd-receipt__row"><span>Time</span><strong>Today, 09:41</strong></div>
-                        <div class="pd-receipt__divider"></div>
-                        <div class="pd-receipt__row"><span>Settled</span><strong>Next working day</strong></div>
-                      </div>
-                      <div class="pd-cta pd-cta--outline">Send receipt</div>
+                      <div class="pd-amount pd-paid-amount"><span class="pd-amount__currency">&#163;</span>25.00</div>
+                      <div class="pd-card"><b>VISA</b>&#8226;&#8226;&#8226;&#8226; 4242</div>
+                      <svg class="pd-qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path transform="translate(0,0.5)" stroke="#0B1B33" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M8,0h1M10,0h1M13,0h1M14,0h1M18,0h1M19,0h1M20,0h1M21,0h1M22,0h1M23,0h1M24,0h1M0,1h1M6,1h1M10,1h1M13,1h1M16,1h1M18,1h1M24,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M9,2h1M11,2h1M13,2h1M15,2h1M18,2h1M20,2h1M21,2h1M22,2h1M24,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M10,3h1M11,3h1M12,3h1M13,3h1M16,3h1M18,3h1M20,3h1M21,3h1M22,3h1M24,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M16,4h1M18,4h1M20,4h1M21,4h1M22,4h1M24,4h1M0,5h1M6,5h1M9,5h1M11,5h1M16,5h1M18,5h1M24,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M19,6h1M20,6h1M21,6h1M22,6h1M23,6h1M24,6h1M8,7h1M9,7h1M11,7h1M12,7h1M13,7h1M14,7h1M15,7h1M0,8h1M1,8h1M3,8h1M4,8h1M6,8h1M9,8h1M12,8h1M14,8h1M15,8h1M18,8h1M24,8h1M0,9h1M1,9h1M2,9h1M5,9h1M8,9h1M10,9h1M11,9h1M14,9h1M15,9h1M17,9h1M19,9h1M20,9h1M21,9h1M22,9h1M23,9h1M3,10h1M5,10h1M6,10h1M9,10h1M11,10h1M12,10h1M14,10h1M15,10h1M16,10h1M18,10h1M19,10h1M21,10h1M24,10h1M0,11h1M1,11h1M2,11h1M4,11h1M5,11h1M7,11h1M14,11h1M15,11h1M19,11h1M21,11h1M22,11h1M23,11h1M24,11h1M0,12h1M1,12h1M4,12h1M6,12h1M7,12h1M9,12h1M10,12h1M12,12h1M16,12h1M18,12h1M24,12h1M0,13h1M1,13h1M3,13h1M5,13h1M7,13h1M8,13h1M9,13h1M10,13h1M11,13h1M12,13h1M15,13h1M16,13h1M17,13h1M20,13h1M23,13h1M0,14h1M1,14h1M6,14h1M7,14h1M8,14h1M9,14h1M10,14h1M13,14h1M15,14h1M16,14h1M17,14h1M18,14h1M20,14h1M21,14h1M22,14h1M23,14h1M24,14h1M0,15h1M3,15h1M4,15h1M7,15h1M9,15h1M10,15h1M11,15h1M12,15h1M17,15h1M19,15h1M21,15h1M22,15h1M24,15h1M0,16h1M2,16h1M5,16h1M6,16h1M7,16h1M9,16h1M10,16h1M11,16h1M13,16h1M15,16h1M16,16h1M17,16h1M18,16h1M19,16h1M20,16h1M22,16h1M23,16h1M8,17h1M13,17h1M15,17h1M16,17h1M20,17h1M22,17h1M23,17h1M0,18h1M1,18h1M2,18h1M3,18h1M4,18h1M5,18h1M6,18h1M10,18h1M11,18h1M12,18h1M13,18h1M16,18h1M18,18h1M20,18h1M24,18h1M0,19h1M6,19h1M9,19h1M10,19h1M13,19h1M15,19h1M16,19h1M20,19h1M0,20h1M2,20h1M3,20h1M4,20h1M6,20h1M8,20h1M10,20h1M14,20h1M15,20h1M16,20h1M17,20h1M18,20h1M19,20h1M20,20h1M23,20h1M0,21h1M2,21h1M3,21h1M4,21h1M6,21h1M8,21h1M11,21h1M14,21h1M15,21h1M18,21h1M23,21h1M24,21h1M0,22h1M2,22h1M3,22h1M4,22h1M6,22h1M11,22h1M12,22h1M15,22h1M17,22h1M20,22h1M21,22h1M22,22h1M23,22h1M24,22h1M0,23h1M6,23h1M8,23h1M14,23h1M15,23h1M19,23h1M20,23h1M22,23h1M23,23h1M24,23h1M0,24h1M1,24h1M2,24h1M3,24h1M4,24h1M5,24h1M6,24h1M8,24h1M9,24h1M12,24h1M16,24h1M17,24h1M21,24h1M24,24h1"/></svg>
+                      <div class="pd-qr-label">Scan for receipt</div>
+                      <div class="pd-receipt-opts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg>Print</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg>SMS</span></div>
+                      <div class="pd-cta pd-cta--new">New sale</div>
                     </div>
                   </div>
                 </div>
