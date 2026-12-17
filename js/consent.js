@@ -10,6 +10,10 @@
  *    date of the choice, and our server (functions/api/consent.js) sets it
  *    again for the time that's left: Safari deletes cookies set from the page
  *    after 7 days, but keeps ones the server sets.
+ *  - On storedpayments.com the choice is saved for every storedpayments.com
+ *    address, so one choice covers the website and portal.storedpayments.com.
+ *    The portal runs its own copy of this banner: keep the cookie's name,
+ *    format and VERSION the same in both.
  *
  * Categories match cookie-policy.html: Analytics (analytics_storage) and
  * Marketing (ad_storage, ad_user_data, ad_personalization). Tags added in
@@ -28,6 +32,8 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
   // (2: HubSpot added, 18 Nov 2026).
   var VERSION = '2';
   var MAX_AGE = 60 * 60 * 24 * 365; // 12 months
+  // Share the choice with the portal (see above). Previews keep their own.
+  var SHARED = /(^|\.)storedpayments\.com$/.test(location.hostname);
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -45,16 +51,19 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', false);
 
+  // The newest choice wins. For a while a visitor can have two copies: one
+  // saved for www only (before 16 Dec 2026) and one for all of storedpayments.com.
   function read() {
-    var m = document.cookie.match(/(?:^|;\s*)cookie_consent=([^;]*)/);
-    if (!m) return null;
-    var parts = decodeURIComponent(m[1]).split('|');
-    if (parts[0] !== 'v' + VERSION) return null;
-    return {
-      analytics: parts[1] === 'a1',
-      marketing: parts[2] === 'm1',
-      date: /^d\d{8}$/.test(parts[3] || '') ? parts[3] : null
-    };
+    var best = null;
+    document.cookie.split(/;\s*/).forEach(function (c) {
+      if (c.indexOf(COOKIE + '=') !== 0) return;
+      var parts = decodeURIComponent(c.slice(COOKIE.length + 1)).split('|');
+      if (parts[0] !== 'v' + VERSION) return;
+      var date = /^d\d{8}$/.test(parts[3] || '') ? parts[3] : null;
+      if (best && (date || '') < (best.date || '')) return;
+      best = { analytics: parts[1] === 'a1', marketing: parts[2] === 'm1', date: date };
+    });
+    return best;
   }
 
   function today() {
@@ -81,11 +90,22 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
     return ['v' + VERSION, choice.analytics ? 'a1' : 'a0', choice.marketing ? 'm1' : 'm0', date].join('|');
   }
 
-  function write(choice) {
-    var v = value(choice, today());
+  function store(v, maxAge) {
     var secure = location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie = COOKIE + '=' + encodeURIComponent(v) + '; Max-Age=' + MAX_AGE + '; Path=/; SameSite=Lax' + secure;
+    // Remove the old www-only copy, or it would sit alongside the shared one
+    if (SHARED) document.cookie = COOKIE + '=; Max-Age=0; Path=/';
+    document.cookie = COOKIE + '=' + encodeURIComponent(v) + '; Max-Age=' + maxAge + '; Path=/; SameSite=Lax' + (SHARED ? '; Domain=storedpayments.com' : '') + secure;
     keep(v);
+  }
+
+  function write(choice) {
+    store(value(choice, today()), MAX_AGE);
+  }
+
+  // What's left of the 12 months, in seconds, for a choice made on this date.
+  function timeLeft(date) {
+    var made = Date.UTC(+date.slice(1, 5), +date.slice(5, 7) - 1, +date.slice(7, 9));
+    return Math.min(MAX_AGE, Math.floor((made + MAX_AGE * 1000 - Date.now()) / 1000));
   }
 
   // Withdrawing consent also clears the cookies the tags left behind.
@@ -130,11 +150,13 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
   var saved = read();
   if (saved) {
     apply(saved, false);
-    // A choice saved before the server kept it has no date: have the server
-    // set it now, dated today. Once per visit is enough.
+    // Save it again for the time that's left, which also moves a choice saved
+    // for www only over to the shared cookie. A choice saved before the server
+    // kept it has no date: date it today. Once per visit is enough.
     var kept = false;
     try { kept = sessionStorage.getItem('consent_kept') === '1'; sessionStorage.setItem('consent_kept', '1'); } catch (e) {}
-    if (!kept) keep(value(saved, saved.date || today()));
+    var date = saved.date || today();
+    if (!kept && timeLeft(date) > 0) store(value(saved, date), timeLeft(date));
   }
 
   // ---------- Banner ----------
@@ -273,8 +295,9 @@ window.hsConversationsSettings = { loadImmediately: false, inlineEmbedSelector: 
 
   function ctaFor(link) {
     var url = new URL(link.href, location.href);
-    // Sign up buttons go straight to the portal's registration page
-    if (url.hostname === 's.joinstored.com' && /\/initialregistration\//.test(url.pathname)) return 'sign_up';
+    // Sign up buttons go straight to the portal's registration page (at its old
+    // address, or portal.storedpayments.com from January 2027)
+    if (/^(portal\.storedpayments|s\.joinstored)\.com$/.test(url.hostname) && /\/initialregistration\//.test(url.pathname)) return 'sign_up';
     if (url.origin !== location.origin) return null;
     var path = page(url.pathname);
     if (/custom quote/i.test(link.textContent) || (path === '/contact' && url.searchParams.get('topic') === 'sales')) return 'custom_quote';
